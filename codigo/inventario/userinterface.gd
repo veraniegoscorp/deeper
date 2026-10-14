@@ -9,7 +9,17 @@ func _ready() -> void:
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
-		$inventory.visible = !$inventory.visible
+		var inv = $inventory
+		var anim_player = inv.get_node_or_null("AnimationPlayer")
+		
+		if not inv.visible:
+			# Hacemos visible el inventario y reproducimos la animación "openbook"
+			inv.visible = true
+			if anim_player and anim_player.has_animation("openbook"):
+				anim_player.play("openbook")
+		else:
+			inv.visible = false
+			
 		return
 
 	if event is InputEventKey and event.pressed and not event.echo:
@@ -28,7 +38,7 @@ func slot_gui_input(event: InputEvent, slot: Panel, is_hotbar: bool, slot_index:
 		return
 
 	if PlayerInventory.held_item != null:
-		var moved := PlayerInventory.move_item(
+		var moved: bool = PlayerInventory.move_item(
 			PlayerInventory.held_from_hotbar,
 			PlayerInventory.held_from_index,
 			is_hotbar,

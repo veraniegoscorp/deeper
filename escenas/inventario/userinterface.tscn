@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c1gfd7mnlgixx"]
+
+[ext_resource type="Script" uid="uid://dbw1sgak7ualv" path="res://codigo/inventario/userinterface.gd" id="1_nmf56"]
+[ext_resource type="PackedScene" uid="uid://dtoiox372j7lk" path="res://escenas/inventario/inventory.tscn" id="2_mk5va"]
+[ext_resource type="PackedScene" uid="uid://cuqxcr1vfo61e" path="res://escenas/inventario/hotbar.tscn" id="3_hgceq"]
+
+[node name="userinterface" type="CanvasLayer" unique_id=424975305]
+script = ExtResource("1_nmf56")
+
+[node name="inventory" parent="." unique_id=150004491 instance=ExtResource("2_mk5va")]
+visible = false
+
+[node name="hotbar" parent="." unique_id=1556678854 instance=ExtResource("3_hgceq")]

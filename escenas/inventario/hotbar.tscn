@@ -2,8 +2,8 @@
 
 [ext_resource type="Texture2D" uid="uid://roghutswjg" path="res://assets/hotbar/BannerSmall_01A.png" id="1_c2a75"]
 [ext_resource type="Texture2D" uid="uid://0a11hqhopseb" path="res://assets/menu assets/spell_book/slots/Slot_01_Empty.png" id="2_op7go"]
-[ext_resource type="Script" path="res://codigo/inventario/hotbar.gd" id="3_hotbar"]
-[ext_resource type="Script" path="res://codigo/inventario/slot.gd" id="4_slot"]
+[ext_resource type="Script" uid="uid://bhkxlectf3id8" path="res://codigo/inventario/hotbar.gd" id="3_hotbar"]
+[ext_resource type="Script" uid="uid://r2xq7ggdt7rm" path="res://codigo/inventario/slot.gd" id="4_slot"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v0tli"]
 texture = ExtResource("2_op7go")
@@ -13,10 +13,10 @@ script = ExtResource("3_hotbar")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=1984235102]
 texture_filter = 1
-offset_left = 296.0
-offset_top = 512.0
-offset_right = 344.0
-offset_bottom = 552.0
+offset_left = 296.00003
+offset_top = 521.00006
+offset_right = 344.00003
+offset_bottom = 556.08356
 scale = Vector2(11.726615, 3.4577563)
 texture = ExtResource("1_c2a75")
 
