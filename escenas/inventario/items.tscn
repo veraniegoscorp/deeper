@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://c4squpm0cs7ga"]
+
+[ext_resource type="Texture2D" uid="uid://dkjpw6ydvmi" path="res://assets/menu assets/spell_book/icons/Icon_01.png" id="1_iu7qw"]
+[ext_resource type="Script" uid="uid://btjxsgx2lr3v1" path="res://codigo/inventario/items.gd" id="1_xcucb"]
+[ext_resource type="FontFile" uid="uid://2mnuux7doqgo" path="res://fonts/FantasyRPGtitle (size 17).ttf" id="2_xcucb"]
+
+[sub_resource type="Theme" id="Theme_g4v7s"]
+default_font = ExtResource("2_xcucb")
+default_font_size = 23
+
+[node name="items" type="Node2D" unique_id=1118795093]
+script = ExtResource("1_xcucb")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1952629172]
+z_index = 1
+texture_filter = 1
+offset_right = 40.0
+offset_bottom = 40.0
+mouse_filter = 2
+texture = ExtResource("1_iu7qw")
+
+[node name="Label" type="Label" parent="." unique_id=122249435]
+z_index = 1
+offset_left = 32.0
+offset_top = 31.0
+offset_right = 50.0
+offset_bottom = 44.0
+theme = SubResource("Theme_g4v7s")
+text = "99"

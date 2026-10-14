@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://cuqxcr1vfo61e"]
+
+[ext_resource type="Texture2D" uid="uid://roghutswjg" path="res://assets/hotbar/BannerSmall_01A.png" id="1_c2a75"]
+[ext_resource type="Texture2D" uid="uid://0a11hqhopseb" path="res://assets/menu assets/spell_book/slots/Slot_01_Empty.png" id="2_op7go"]
+[ext_resource type="Script" path="res://codigo/inventario/hotbar.gd" id="3_hotbar"]
+[ext_resource type="Script" path="res://codigo/inventario/slot.gd" id="4_slot"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_v0tli"]
+texture = ExtResource("2_op7go")
+
+[node name="hotbar" type="Node2D" unique_id=1556678854]
+script = ExtResource("3_hotbar")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1984235102]
+texture_filter = 1
+offset_left = 296.0
+offset_top = 512.0
+offset_right = 344.0
+offset_bottom = 552.0
+scale = Vector2(11.726615, 3.4577563)
+texture = ExtResource("1_c2a75")
+
+[node name="hotbar_slots" type="GridContainer" parent="." unique_id=886375578]
+offset_left = 392.0
+offset_top = 548.0
+offset_right = 928.0
+offset_bottom = 671.0
+theme_override_constants/h_separation = 13
+columns = 5
+
+[node name="slot1" type="Panel" parent="hotbar_slots" unique_id=1833855809]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_v0tli")
+script = ExtResource("4_slot")
+
+[node name="slot2" type="Panel" parent="hotbar_slots" unique_id=1944746546]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_v0tli")
+script = ExtResource("4_slot")
+
+[node name="slot3" type="Panel" parent="hotbar_slots" unique_id=468248192]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_v0tli")
+script = ExtResource("4_slot")
+
+[node name="slot4" type="Panel" parent="hotbar_slots" unique_id=899691269]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_v0tli")
+script = ExtResource("4_slot")
+
+[node name="slot5" type="Panel" parent="hotbar_slots" unique_id=715540710]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_v0tli")
+script = ExtResource("4_slot")

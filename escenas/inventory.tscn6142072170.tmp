@@ -1,0 +1,92 @@
+[gd_scene format=3 uid="uid://dtoiox372j7lk"]
+
+[ext_resource type="Texture2D" uid="uid://dpi846klt5a6n" path="res://assets/menu assets/spell_book/Spellbook.png" id="1_7fokj"]
+[ext_resource type="Script" uid="uid://bi7ay7h0t85t1" path="res://codigo/inventario/inventory.gd" id="1_hhke2"]
+[ext_resource type="Texture2D" uid="uid://0a11hqhopseb" path="res://assets/menu assets/spell_book/slots/Slot_01_Empty.png" id="2_1t0h1"]
+[ext_resource type="Script" uid="uid://r2xq7ggdt7rm" path="res://codigo/inventario/slot.gd" id="3_slot"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_57qmd"]
+texture = ExtResource("2_1t0h1")
+
+[node name="inventory" type="Node2D" unique_id=150004491]
+script = ExtResource("1_hhke2")
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=728996287]
+texture_filter = 1
+offset_left = 165.0
+offset_top = 95.0
+offset_right = 933.0
+offset_bottom = 575.0
+texture = ExtResource("1_7fokj")
+
+[node name="GridContainer" type="GridContainer" parent="." unique_id=61817443]
+offset_left = 598.0
+offset_top = 185.0
+offset_right = 834.0
+offset_bottom = 420.0
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 20
+columns = 3
+
+[node name="slot_1" type="Panel" parent="GridContainer" unique_id=594202572]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_57qmd")
+script = ExtResource("3_slot")
+
+[node name="slot_2" type="Panel" parent="GridContainer" unique_id=160331616]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_57qmd")
+script = ExtResource("3_slot")
+
+[node name="slot_3" type="Panel" parent="GridContainer" unique_id=412284533]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_57qmd")
+script = ExtResource("3_slot")
+
+[node name="slot_4" type="Panel" parent="GridContainer" unique_id=1150441798]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_57qmd")
+script = ExtResource("3_slot")
+
+[node name="slot_5" type="Panel" parent="GridContainer" unique_id=2134817472]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_57qmd")
+script = ExtResource("3_slot")
+
+[node name="slot_6" type="Panel" parent="GridContainer" unique_id=364676846]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_57qmd")
+script = ExtResource("3_slot")
+
+[node name="slot_7" type="Panel" parent="GridContainer" unique_id=671547141]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_57qmd")
+script = ExtResource("3_slot")
+
+[node name="slot_8" type="Panel" parent="GridContainer" unique_id=838056539]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_57qmd")
+script = ExtResource("3_slot")
+
+[node name="slot_9" type="Panel" parent="GridContainer" unique_id=1114234132]
+texture_filter = 1
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+theme_override_styles/panel = SubResource("StyleBoxTexture_57qmd")
+script = ExtResource("3_slot")

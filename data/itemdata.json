@@ -1,0 +1,16 @@
+{
+  "mini poti": {
+	"itemcategory": "consumable",
+	"addhealth": 15,
+	"addenergy": 5,
+	"stacksize": 5,
+	"description": "primero son estas y luego el de 50"
+  },
+  "pico de madera": {
+	"itemcategory": "picaxe",
+	"damage": 10,
+	"attack_speed": 0.75,
+	"stacksize": 1,
+	"description": "muy débil pero es capaz de minar lo básico como para progresar"
+  }
+}

@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://ryk7gnpyef0k"]
+
+[ext_resource type="Texture2D" uid="uid://bqwcepcplxmek" path="res://escenas/TESTGROUND/background.jpg" id="1_ok7r1"]
+[ext_resource type="PackedScene" uid="uid://de24ke8ldpwlf" path="res://personajes/little_knight/little_knight.tscn" id="2_bld0v"]
+[ext_resource type="Script" uid="uid://dbw1sgak7ualv" path="res://codigo/inventario/userinterface.gd" id="3_yieln"]
+[ext_resource type="PackedScene" uid="uid://dtoiox372j7lk" path="res://escenas/inventario/inventory.tscn" id="4_7l5v4"]
+
+[node name="testground" type="Node2D" unique_id=615952678]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=437390997]
+position = Vector2(432, 245)
+scale = Vector2(3.442967, 2.5453157)
+texture = ExtResource("1_ok7r1")
+
+[node name="little_knight" parent="." unique_id=1325740609 instance=ExtResource("2_bld0v")]
+position = Vector2(300, 221)
+
+[node name="userinterface" type="CanvasLayer" parent="." unique_id=1124289760]
+script = ExtResource("3_yieln")
+
+[node name="inventory" parent="userinterface" unique_id=150004491 instance=ExtResource("4_7l5v4")]
+visible = false
