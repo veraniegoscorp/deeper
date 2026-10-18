@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://dowupoys00cng"]
 
 [ext_resource type="Script" uid="uid://c06bv5ese7iuu" path="res://codigo/items_mechanics/itemdrop.gd" id="1_f2rit"]
-[ext_resource type="Texture2D" uid="uid://byvwvy82dcr7n" path="res://assets/items/mini poti.png" id="1_fth5y"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 31.06445
@@ -49,7 +48,6 @@ script = ExtResource("1_f2rit")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1672552910]
 texture_filter = 1
 scale = Vector2(0.5, 0.5)
-texture = ExtResource("1_fth5y")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=942264312]
 shape = SubResource("CircleShape2D_g4v7s")

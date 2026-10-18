@@ -19,8 +19,17 @@ position = Vector2(300, 221)
 
 [node name="itemdrop" parent="." unique_id=1186722023 instance=ExtResource("5_7l5v4")]
 position = Vector2(378, 31)
+item_quantity = 3
 
-[node name="itemdrop2" parent="." unique_id=88058588 instance=ExtResource("5_7l5v4")]
+[node name="itemdrop4" parent="." unique_id=88058588 instance=ExtResource("5_7l5v4")]
+position = Vector2(416, 83)
+item_id = "pico de madera"
+
+[node name="itemdrop5" parent="." unique_id=830917349 instance=ExtResource("5_7l5v4")]
+position = Vector2(277, 90)
+item_id = "pico de madera"
+
+[node name="itemdrop2" parent="." unique_id=1608914067 instance=ExtResource("5_7l5v4")]
 position = Vector2(262, -87)
 
 [node name="itemdrop3" parent="." unique_id=1365781055 instance=ExtResource("5_7l5v4")]

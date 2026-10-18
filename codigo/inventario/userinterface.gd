@@ -53,10 +53,6 @@ func slot_gui_input(event: InputEvent, slot: Panel, is_hotbar: bool, slot_index:
 			cancel_item_drag()
 		return
 
-	if is_hotbar and not event.shift_pressed:
-		PlayerInventory.select_hotbar_slot(slot_index)
-		return
-
 	var source_data: Dictionary = PlayerInventory.hotbar if is_hotbar else PlayerInventory.inventory
 	if not source_data.has(slot_index) or slot.item == null:
 		return
