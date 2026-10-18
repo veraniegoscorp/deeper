@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dowupoys00cng"]
 
 [ext_resource type="Script" uid="uid://c06bv5ese7iuu" path="res://codigo/items_mechanics/itemdrop.gd" id="1_f2rit"]
-[ext_resource type="Texture2D" uid="uid://byvwvy82dcr7n" path="res://assets/menu assets/spell_book/icons/mini poti.png" id="1_fth5y"]
+[ext_resource type="Texture2D" uid="uid://byvwvy82dcr7n" path="res://assets/items/mini poti.png" id="1_fth5y"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 31.06445

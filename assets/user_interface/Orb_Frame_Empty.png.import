@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://byvwvy82dcr7n"
-path="res://.godot/imported/mini poti.png-5c03f2915a93889c53d29ca64b05beb1.ctex"
+uid="uid://dgks4o3j0agah"
+path="res://.godot/imported/Orb_Frame_Empty.png-ecd332912f792938ef302aa3007deebe.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/menu assets/spell_book/icons/mini poti.png"
-dest_files=["res://.godot/imported/mini poti.png-5c03f2915a93889c53d29ca64b05beb1.ctex"]
+source_file="res://assets/user_interface/Orb_Frame_Empty.png"
+dest_files=["res://.godot/imported/Orb_Frame_Empty.png-ecd332912f792938ef302aa3007deebe.ctex"]
 
 [params]
 

@@ -8,6 +8,7 @@ var energy: float = 100.0
 var equipped_item_name: String = ""
 var equipped_item_data: Dictionary = {}
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var health_bar: TextureProgressBar = $Node2D/TextureProgressBar
 
 # Guarda la última dirección de movimiento (por defecto hacia abajo)
 var last_direction: Vector2 = Vector2.DOWN
@@ -24,8 +25,7 @@ func apply_consumable(item_data: Dictionary) -> bool:
 	energy = clampf(energy + float(item_data.get("addenergy", 0)), 0.0, max_energy)
 	return health > previous_health or energy > previous_energy
 
-func take_damage(amount: float) -> void:
-	health = clampf(health - maxf(amount, 0.0), 0.0, max_health)
+
 
 func equip_item(item_name: String, item_data: Dictionary) -> void:
 	equipped_item_name = item_name

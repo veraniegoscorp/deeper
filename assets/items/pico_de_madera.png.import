@@ -3,15 +3,15 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bk7q80a3fhjwo"
-path="res://.godot/imported/pico de madera.png-3d995181e84e445260b114711d20f469.ctex"
+path="res://.godot/imported/pico_de_madera.png-32b627fc4dce97fd6be3ce08319add2e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/menu assets/spell_book/icons/pico de madera.png"
-dest_files=["res://.godot/imported/pico de madera.png-3d995181e84e445260b114711d20f469.ctex"]
+source_file="res://assets/items/pico_de_madera.png"
+dest_files=["res://.godot/imported/pico_de_madera.png-32b627fc4dce97fd6be3ce08319add2e.ctex"]
 
 [params]
 

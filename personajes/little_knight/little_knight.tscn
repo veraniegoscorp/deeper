@@ -4,6 +4,9 @@
 [ext_resource type="Texture2D" uid="uid://wmumocijkeii" path="res://personajes/little_knight/16x32 Idle-Sheet.png" id="2_csido"]
 [ext_resource type="Texture2D" uid="uid://bnvurb82udm70" path="res://personajes/little_knight/16x32 Walk-Sheet.png" id="3_csido"]
 [ext_resource type="Script" uid="uid://cx7n51fkpmhi" path="res://codigo/items_mechanics/pickupzone.gd" id="4_ffnem"]
+[ext_resource type="Texture2D" uid="uid://d2h6vymih3ujp" path="res://assets/user_interface/DecoratedFrame1_Left.png" id="5_bu4r5"]
+[ext_resource type="Texture2D" uid="uid://dgks4o3j0agah" path="res://assets/user_interface/Orb_Frame_Empty.png" id="6_d3p1f"]
+[ext_resource type="Texture2D" uid="uid://b4mt1uxb8iq22" path="res://assets/user_interface/Orb_HP.png" id="8_v3u7a"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
 radius = 13.0
@@ -364,6 +367,25 @@ script = ExtResource("4_ffnem")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="pickupzone" unique_id=520086506]
 shape = SubResource("CircleShape2D_g4v7s")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=469330213]
+z_index = 3
+
+[node name="Sprite2D" type="Sprite2D" parent="Node2D" unique_id=1034392631]
+z_index = 1
+texture_filter = 1
+position = Vector2(-159, -75)
+texture = ExtResource("5_bu4r5")
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Node2D" unique_id=512263781]
+texture_filter = 1
+offset_left = -167.0
+offset_top = -99.0
+offset_right = -119.0
+offset_bottom = -51.0
+fill_mode = 3
+texture_under = ExtResource("6_d3p1f")
+texture_progress = ExtResource("8_v3u7a")
 
 [connection signal="area_entered" from="pickupzone" to="pickupzone" method="_on_area_entered"]
 [connection signal="area_exited" from="pickupzone" to="pickupzone" method="_on_area_exited"]
