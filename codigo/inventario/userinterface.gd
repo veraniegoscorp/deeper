@@ -98,7 +98,7 @@ func use_selected_hotbar_item() -> void:
 
 	var player := get_tree().get_first_node_in_group("player")
 	if player == null or not player.has_method("apply_consumable"):
-		printerr("No se encontró un jugador capaz de usar consumibles.")
+		printerr("No se puede usar el consummible")
 		return
 	if player.apply_consumable(item_data):
 		PlayerInventory.consume_hotbar_item(slot_index)

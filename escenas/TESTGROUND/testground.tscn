@@ -4,6 +4,11 @@
 [ext_resource type="PackedScene" uid="uid://de24ke8ldpwlf" path="res://personajes/little_knight/little_knight.tscn" id="2_bld0v"]
 [ext_resource type="PackedScene" uid="uid://c1gfd7mnlgixx" path="res://escenas/inventario/userinterface.tscn" id="3_yieln"]
 [ext_resource type="PackedScene" uid="uid://dowupoys00cng" path="res://escenas/items/itemdrop.tscn" id="5_7l5v4"]
+[ext_resource type="Texture2D" uid="uid://dkjpw6ydvmi" path="res://assets/menu assets/spell_book/icons/Icon_01.png" id="5_yyd28"]
+[ext_resource type="Script" uid="uid://c5uni0q3f8h6c" path="res://escenas/TESTGROUND/area_2d.gd" id="6_yyd28"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
+radius = 15.033297
 
 [node name="testground" type="Node2D" unique_id=615952678]
 
@@ -21,7 +26,15 @@ position = Vector2(300, 221)
 position = Vector2(378, 31)
 item_quantity = 3
 
-[node name="itemdrop4" parent="." unique_id=88058588 instance=ExtResource("5_7l5v4")]
+[node name="itemdrop6" parent="." unique_id=88058588 instance=ExtResource("5_7l5v4")]
+position = Vector2(390, 183)
+item_quantity = 3
+
+[node name="itemdrop7" parent="." unique_id=1439398757 instance=ExtResource("5_7l5v4")]
+position = Vector2(333, 128)
+item_quantity = 3
+
+[node name="itemdrop4" parent="." unique_id=7980843 instance=ExtResource("5_7l5v4")]
 position = Vector2(416, 83)
 item_id = "pico de madera"
 
@@ -34,3 +47,54 @@ position = Vector2(262, -87)
 
 [node name="itemdrop3" parent="." unique_id=1365781055 instance=ExtResource("5_7l5v4")]
 position = Vector2(215, 29)
+
+[node name="damage_zone" type="Node2D" parent="." unique_id=2051286281]
+
+[node name="Icon01" type="Sprite2D" parent="damage_zone" unique_id=1034098494]
+texture_filter = 1
+position = Vector2(93, 251)
+scale = Vector2(4, 4)
+texture = ExtResource("5_yyd28")
+
+[node name="Area2D" type="Area2D" parent="damage_zone" unique_id=142276015]
+script = ExtResource("6_yyd28")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="damage_zone/Area2D" unique_id=1015668555]
+position = Vector2(93, 255)
+shape = SubResource("CircleShape2D_yf5fn")
+
+[node name="Label" type="Label" parent="damage_zone" unique_id=1742131798]
+texture_filter = 1
+offset_left = 46.0
+offset_top = 213.0
+offset_right = 147.0
+offset_bottom = 236.0
+text = "take damage"
+
+[node name="damage_zone2" type="Node2D" parent="." unique_id=299028644]
+position = Vector2(-5, 98)
+
+[node name="Icon01" type="Sprite2D" parent="damage_zone2" unique_id=896915597]
+texture_filter = 1
+position = Vector2(93, 251)
+scale = Vector2(4, 4)
+texture = ExtResource("5_yyd28")
+
+[node name="Area2D" type="Area2D" parent="damage_zone2" unique_id=2001636832]
+script = ExtResource("6_yyd28")
+resource_type = 1
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="damage_zone2/Area2D" unique_id=141480525]
+position = Vector2(93, 255)
+shape = SubResource("CircleShape2D_yf5fn")
+
+[node name="Label2" type="Label" parent="damage_zone2" unique_id=399115122]
+texture_filter = 1
+offset_left = 47.0
+offset_top = 214.0
+offset_right = 148.0
+offset_bottom = 237.0
+text = "take energy"
+
+[connection signal="body_entered" from="damage_zone/Area2D" to="damage_zone/Area2D" method="_on_body_entered"]
+[connection signal="body_entered" from="damage_zone2/Area2D" to="damage_zone2/Area2D" method="_on_body_entered"]
