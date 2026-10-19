@@ -14,5 +14,21 @@
 	"stacksize": 1,
 	"description": "muy débil pero es capaz de minar lo básico como para progresar",
 	"icon_path": "res://assets/items/pico_de_madera.png"
+  },
+  "espada de madera": {
+	"itemcategory": "melee",
+	"damage": 3,
+	"attack_speed": 0.75,
+	"stacksize": 1,
+	"description": "es mejor que nada supongo....",
+	"icon_path": "res://assets/items/001.png"
+  },
+  "arco inicial": {
+	"itemcategory": "range",
+	"damage": 1,
+	"attack_speed": 1,
+	"stacksize": 1,
+	"description": "un arco endeble pero funcional.. creo",
+	"icon_path": "res://assets/items/106.png"
   }
 }
