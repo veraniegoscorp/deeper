@@ -48,6 +48,14 @@ position = Vector2(262, -87)
 [node name="itemdrop3" parent="." unique_id=1365781055 instance=ExtResource("5_7l5v4")]
 position = Vector2(215, 29)
 
+[node name="itemdrop8" parent="." unique_id=738397821 instance=ExtResource("5_7l5v4")]
+position = Vector2(222, 194)
+item_id = "espada de madera"
+
+[node name="itemdrop9" parent="." unique_id=627887059 instance=ExtResource("5_7l5v4")]
+position = Vector2(222, 194)
+item_id = "arco inicial"
+
 [node name="damage_zone" type="Node2D" parent="." unique_id=2051286281]
 
 [node name="Icon01" type="Sprite2D" parent="damage_zone" unique_id=1034098494]

@@ -14,6 +14,9 @@ func putintoslot(new_item: Node2D) -> void:
 	item = new_item
 	if item.get_parent() != null:
 		item.get_parent().remove_child(item)
-	# Lo agrega como hijo de este slot y lo centra
 	add_child(item)
-	item.position = Vector2.ZERO
+	var item_icon := item.get_node_or_null("TextureRect") as Control
+	if item_icon != null:
+		item.position = (size - item_icon.size) / 2.0
+	else:
+		item.position = Vector2.ZERO

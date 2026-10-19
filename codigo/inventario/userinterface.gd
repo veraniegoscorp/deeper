@@ -3,6 +3,7 @@ extends CanvasLayer
 const HOTBAR_KEYS: Array[int] = [KEY_1, KEY_2, KEY_3, KEY_4, KEY_5]
 
 func _ready() -> void:
+	add_to_group("user_interface")
 	PlayerInventory.inventory_updated.connect(equip_selected_hotbar_item)
 	PlayerInventory.hotbar_selection_changed.connect(equip_selected_hotbar_item)
 	equip_selected_hotbar_item()

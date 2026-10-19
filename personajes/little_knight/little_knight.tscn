@@ -350,11 +350,13 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
 radius = 24.083189
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_weapon"]
+radius = 14.0
+
 [node name="little_knight" type="CharacterBody2D" unique_id=1325740609]
 script = ExtResource("1_v2ydc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1720321722]
-visible = false
 shape = SubResource("CapsuleShape2D_g4v7s")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=321568694]
@@ -366,7 +368,6 @@ animation = &"walk_diagonal_top-right"
 zoom = Vector2(3, 3)
 
 [node name="pickupzone" type="Area2D" parent="." unique_id=1867641273]
-visible = false
 script = ExtResource("4_ffnem")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="pickupzone" unique_id=520086506]
@@ -410,12 +411,24 @@ position = Vector2(160, -72)
 texture = ExtResource("8_bu4r5")
 
 [node name="baseDireccion" type="Node2D" parent="." unique_id=977096455]
+position = Vector2(0, 9)
+scale = Vector2(0.7, 0.7)
 
 [node name="pivoteAnimacion" type="Node2D" parent="baseDireccion" unique_id=669909955]
 
 [node name="Area2D" type="Area2D" parent="baseDireccion/pivoteAnimacion" unique_id=88682237]
+collision_layer = 0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="baseDireccion/pivoteAnimacion/Area2D" unique_id=1887555354]
+position = Vector2(25, 0)
+shape = SubResource("CircleShape2D_weapon")
+
+[node name="WeaponSprite" type="Sprite2D" parent="baseDireccion/pivoteAnimacion" unique_id=659827079]
+texture_filter = 1
+position = Vector2(17, 0)
+scale = Vector2(1.5, 1.5)
 
 [connection signal="area_entered" from="pickupzone" to="pickupzone" method="_on_area_entered"]
 [connection signal="area_exited" from="pickupzone" to="pickupzone" method="_on_area_exited"]
+[connection signal="area_entered" from="baseDireccion/pivoteAnimacion/Area2D" to="." method="_on_weapon_area_entered"]
+[connection signal="body_entered" from="baseDireccion/pivoteAnimacion/Area2D" to="." method="_on_weapon_body_entered"]

@@ -1,0 +1,21 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://personajes/little_knight/arrow_projectile.gd" id="1_arrow"]
+[ext_resource type="Texture2D" path="res://assets/items/105.png" id="2_arrow_sprite"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_arrow"]
+radius = 2.0
+height = 18.0
+
+[node name="ArrowProjectile" type="Area2D"]
+collision_layer = 0
+collision_mask = 1
+script = ExtResource("1_arrow")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+rotation = 1.570796
+shape = SubResource("CapsuleShape2D_arrow")
+
+[node name="ArrowSprite" type="Sprite2D" parent="."]
+texture_filter = 1
+texture = ExtResource("2_arrow_sprite")
