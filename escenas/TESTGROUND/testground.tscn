@@ -53,7 +53,7 @@ position = Vector2(222, 194)
 item_id = "espada de madera"
 
 [node name="itemdrop9" parent="." unique_id=627887059 instance=ExtResource("5_7l5v4")]
-position = Vector2(222, 194)
+position = Vector2(90, 196)
 item_id = "arco inicial"
 
 [node name="damage_zone" type="Node2D" parent="." unique_id=2051286281]
