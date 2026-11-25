@@ -1,0 +1,16 @@
+[remap]
+
+importer="dialogue_manager"
+importer_version=18
+type="Resource"
+uid="uid://bqfxf58lwchh7"
+path="res://.godot/imported/primer_contacto.dialogue-c2d1381adc2bf8e31cfacb3f1d08b1c9.tres"
+
+[deps]
+
+source_file="res://data/dialogues/primer_contacto.dialogue"
+dest_files=["res://.godot/imported/primer_contacto.dialogue-c2d1381adc2bf8e31cfacb3f1d08b1c9.tres"]
+
+[params]
+
+defaults=true

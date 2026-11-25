@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://codigo/items_mechanics/mineral_node.gd" id="1_mineral"]
+[ext_resource type="Shader" path="res://shaders/mineral_hit_flash.gdshader" id="2_hit_flash"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mineral"]
+radius = 6.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mineral"]
+shader = ExtResource("2_hit_flash")
+shader_parameter/flash_amount = 0.0
+
+[node name="mineral_node" type="StaticBody2D"]
+collision_layer = 2
+collision_mask = 0
+script = ExtResource("1_mineral")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 1
+material = SubResource("ShaderMaterial_mineral")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_mineral")

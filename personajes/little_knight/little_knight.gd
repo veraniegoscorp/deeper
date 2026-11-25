@@ -3,6 +3,8 @@ extends CharacterBody2D
 const ARROW_SCENE: PackedScene = preload("res://personajes/little_knight/arrow_projectile.tscn")
 
 @export var speed: float = 200.0
+@export_range(0.0, 10.0, 0.1) var mining_camera_shake_strength: float = 1.5
+@export_range(0.01, 1.0, 0.01) var mining_camera_shake_duration: float = 0.12
 @export var max_health: int = 100
 @export var max_energy: int = 100:
 	set(value):
@@ -30,9 +32,15 @@ var attack_cooldown: float = 0.0
 var aim_direction: Vector2 = Vector2.RIGHT
 var melee_swing_active: bool = false
 var melee_swing_tween: Tween
+var pickaxe_swing_active: bool = false
+var pickaxe_angular_speed: float = 0.0
+var mineral_next_hit_time: Dictionary = {}
 var hit_targets: Dictionary = {}
+var camera_shake_tween: Tween
+var camera_base_offset: Vector2
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var player_camera: Camera2D = $Camera2D
 @onready var health_bar: TextureProgressBar = $health/TextureProgressBar
 @onready var energy_bar: TextureProgressBar = $energy/TextureProgressBar2
 @onready var weapon_pivot: Node2D = $baseDireccion/pivoteAnimacion
@@ -58,6 +66,7 @@ func _ready() -> void:
 	weapon_sprite.visible = false
 	weapon_hitbox.monitoring = false
 	weapon_hitbox_shape.disabled = true
+	camera_base_offset = player_camera.offset
 
 func update_health_bar() -> void:
 	health_bar.value = health
@@ -87,12 +96,16 @@ func apply_consumable(item_data: Dictionary) -> bool:
 func equip_item(item_name: String, item_data: Dictionary) -> void:
 	if equipped_item_name != item_name:
 		_cancel_melee_swing()
+		mineral_next_hit_time.clear()
 	equipped_item_name = item_name
 	equipped_item_data = item_data.duplicate()
 	var item_category := str(equipped_item_data.get("itemcategory", ""))
-	var is_weapon := item_category == "melee" or item_category == "range"
+	var is_weapon := item_category in ["melee", "range", "picaxe"]
 	weapon_sprite.visible = is_weapon
 	weapon_sprite.texture = null
+	if item_category == "picaxe":
+		weapon_hitbox.set_deferred("monitoring", true)
+		weapon_hitbox_shape.set_deferred("disabled", false)
 	if not is_weapon:
 		return
 
@@ -110,6 +123,16 @@ func equip_item(item_name: String, item_data: Dictionary) -> void:
 
 func _physics_process(delta: float) -> void:
 	attack_cooldown = maxf(0.0, attack_cooldown - delta)
+	pickaxe_swing_active = (
+		str(equipped_item_data.get("itemcategory", "")) == "picaxe"
+		and PlayerInventory.held_item == null
+		and not _is_inventory_open()
+		and absf(pickaxe_angular_speed) >= float(equipped_item_data.get("mining_swing_speed", 2.5))
+	)
+	if pickaxe_swing_active:
+		for target in weapon_hitbox.get_overlapping_bodies():
+			_damage_mineable_target(target)
+
 	var input_vector := Vector2.ZERO
 	input_vector.x = Input.get_action_strength("right") - Input.get_action_strength("left")
 	input_vector.y = Input.get_action_strength("down") - Input.get_action_strength("up")
@@ -125,12 +148,17 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
+	var previous_rotation := weapon_pivot.rotation
 	var to_mouse := get_global_mouse_position() - global_position
 	if to_mouse.length_squared() > 0.0:
 		aim_direction = to_mouse.normalized()
 		if not melee_swing_active:
 			weapon_pivot.rotation = aim_direction.angle()
+	pickaxe_angular_speed = (
+		wrapf(weapon_pivot.rotation - previous_rotation, -PI, PI) / delta
+		if delta > 0.0 else 0.0
+	)
 
 func play_walk_animation(dir: Vector2) -> void:
 	update_animation_and_flip("walk", dir)
@@ -195,6 +223,22 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("pickup"):
 		if PlayerInventory.held_item != null:
 			return
+		if _is_dialogue_active():
+			return
+		if not _is_inventory_open():
+			var nearby_interactable: Node2D
+			var nearest_distance := INF
+			for interactable in get_tree().get_nodes_in_group("dialogue_interactable"):
+				if not interactable.has_method("can_interact") or not interactable.can_interact(self):
+					continue
+				var distance := global_position.distance_squared_to(interactable.global_position)
+				if distance < nearest_distance:
+					nearest_distance = distance
+					nearby_interactable = interactable
+			if nearby_interactable != null:
+				nearby_interactable.call("interact")
+				get_viewport().set_input_as_handled()
+				return
 		if $pickupzone.items_in_range.is_empty():
 			return
 			
@@ -202,6 +246,9 @@ func _input(event: InputEvent) -> void:
 		var pickup_item = $pickupzone.items_in_range[pickup_key]
 		pickup_item.pick_up_item(self)
 		$pickupzone.items_in_range.erase(pickup_key)
+
+func _is_dialogue_active() -> bool:
+	return get_tree().get_first_node_in_group("dialogue_balloon") != null
 
 func _unhandled_input(event: InputEvent) -> void:
 	if not event is InputEventMouseButton:
@@ -257,6 +304,8 @@ func _cancel_melee_swing() -> void:
 		melee_swing_tween.kill()
 	melee_swing_tween = null
 	melee_swing_active = false
+	pickaxe_swing_active = false
+	pickaxe_angular_speed = 0.0
 	weapon_hitbox.set_deferred("monitoring", false)
 	weapon_hitbox_shape.set_deferred("disabled", true)
 
@@ -284,7 +333,14 @@ func _on_weapon_area_entered(area: Area2D) -> void:
 	_damage_weapon_target(area)
 
 func _damage_weapon_target(target: Node) -> void:
-	if not melee_swing_active or target == self or target.is_in_group("player"):
+	if target == self or target.is_in_group("player"):
+		return
+	var item_category := str(equipped_item_data.get("itemcategory", ""))
+	if target.is_in_group("mineable"):
+		if item_category == "picaxe" and pickaxe_swing_active:
+			_damage_mineable_target(target)
+		return
+	if item_category != "melee" or not melee_swing_active:
 		return
 	if not target.has_method("take_damage"):
 		return
@@ -294,3 +350,30 @@ func _damage_weapon_target(target: Node) -> void:
 		return
 	hit_targets[target_id] = true
 	target.call("take_damage", int(equipped_item_data.get("damage", 0)))
+
+func _damage_mineable_target(target: Node) -> void:
+	if not target.is_in_group("mineable") or not target.has_method("take_damage"):
+		return
+	var now := Time.get_ticks_msec() / 1000.0
+	var target_id := target.get_instance_id()
+	if now < float(mineral_next_hit_time.get(target_id, 0.0)):
+		return
+	mineral_next_hit_time[target_id] = now + maxf(0.1, float(equipped_item_data.get("attack_speed", 0.75)))
+	target.call("take_damage", int(equipped_item_data.get("damage", 0)))
+	_shake_camera_on_mining_hit()
+
+func _shake_camera_on_mining_hit() -> void:
+	if mining_camera_shake_strength <= 0.0 or mining_camera_shake_duration <= 0.0:
+		return
+	if camera_shake_tween != null and camera_shake_tween.is_running():
+		camera_shake_tween.kill()
+	player_camera.offset = camera_base_offset
+	var shake_duration := mining_camera_shake_duration / 3.0
+	camera_shake_tween = create_tween()
+	for _step in range(2):
+		var shake_offset := Vector2(
+			randf_range(-mining_camera_shake_strength, mining_camera_shake_strength),
+			randf_range(-mining_camera_shake_strength, mining_camera_shake_strength)
+		)
+		camera_shake_tween.tween_property(player_camera, "offset", camera_base_offset + shake_offset, shake_duration)
+	camera_shake_tween.tween_property(player_camera, "offset", camera_base_offset, shake_duration)

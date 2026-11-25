@@ -15,6 +15,7 @@ config/features=PackedStringArray("4.7", "Forward Plus")
 
 [autoload]
 
+DialogueManager="*res://addons/dialogue_manager/dialogue_manager.gd"
 Jsondata="*uid://c5l5ipj6pdk4g"
 PlayerInventory="*uid://bo6ckjqwllf1t"
 
@@ -23,6 +24,10 @@ PlayerInventory="*uid://bo6ckjqwllf1t"
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/dialogue_manager/plugin.cfg")
+
 [file_customization]
 
 folder_colors={
@@ -30,6 +35,7 @@ folder_colors={
 "res://codigo/": "green",
 "res://data/": "red",
 "res://escenas/": "purple",
+"res://escenas/LEVELS/": "blue",
 "res://fonts/": "yellow",
 "res://personajes/": "blue"
 }
@@ -66,6 +72,10 @@ pickup={
 "events": [Object(InputEventKey,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"pressed":false,"keycode":0,"physical_keycode":70,"key_label":0,"unicode":102,"location":0,"echo":false,"script":null)
 ]
 }
+
+[internationalization]
+
+locale/translations_pot_files=PackedStringArray("res://data/dialogues/primer_contacto.dialogue")
 
 [physics]
 

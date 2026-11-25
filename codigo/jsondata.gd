@@ -3,9 +3,8 @@ extends Node
 var item_data: Dictionary
 
 func _ready() -> void:
-	# Asignamos directamente a la variable de clase (sin 'var')
 	item_data = loadData("res://data/itemdata.json")
-	print(item_data)
+	item_data.merge(loadData("res://data/mineralsData.json"))
 
 func loadData(file_path: String) -> Dictionary:
 	# 1. Comprobar si el archivo existe

@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DEEPER — Game Design Document</title>
+<style>
+  :root {
+    --ink: #172534;
+    --muted: #566879;
+    --accent: #147d78;
+    --accent-dark: #105b5d;
+    --gold: #c89542;
+    --paper: #ffffff;
+    --soft: #edf3f3;
+    --line: #d3dfdf;
+    --rose: #a64e4e;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 17mm 17mm 18mm; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    background: var(--paper);
+    font: 9.8pt/1.4 "Segoe UI", Arial, sans-serif;
+  }
+  h1, h2, h3, p, ul, ol { margin-top: 0; }
+  h1, h2, h3 { line-height: 1.18; }
+  h1 { font-size: 30pt; letter-spacing: .03em; margin-bottom: 5mm; }
+  h2 { font-size: 18pt; color: var(--accent-dark); margin-bottom: 4mm; }
+  h3 { font-size: 11.2pt; margin: 3mm 0 1mm; color: var(--accent-dark); }
+  p { margin-bottom: 2.2mm; }
+  ul, ol { margin: 1.5mm 0 3mm; padding-left: 6mm; }
+  li { margin-bottom: 1mm; }
+  .page { page-break-after: always; min-height: 255mm; position: relative; }
+  .page:last-child { page-break-after: auto; }
+  .eyebrow {
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: .16em;
+    font-size: 8pt;
+    font-weight: 700;
+    margin-bottom: 3mm;
+  }
+  .subtitle { color: var(--muted); font-size: 14pt; }
+  .cover {
+    min-height: 255mm;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 18mm 12mm;
+    background: linear-gradient(145deg, #edf5f3 0%, #fff 58%, #f7f0e2 100%);
+    border-left: 5mm solid var(--accent);
+  }
+  .cover h1 { font-size: 48pt; margin: 0; color: #12363b; }
+  .cover .subtitle { font-size: 17pt; margin: 4mm 0 12mm; }
+  .cover .rule { width: 35mm; height: 2mm; background: var(--gold); margin: 2mm 0 9mm; }
+  .cover-meta { color: var(--muted); font-size: 10pt; line-height: 1.9; }
+  .cover-note { margin-top: 18mm; max-width: 125mm; color: var(--muted); }
+  .section-number { color: var(--gold); font-weight: 700; margin-right: 2mm; }
+  .lead { font-size: 12pt; color: #324d5b; }
+  .callout {
+    border-left: 1.2mm solid var(--accent);
+    background: var(--soft);
+    padding: 2.5mm 3.5mm;
+    margin: 2.5mm 0 3mm;
+  }
+  .callout.proposal { border-left-color: var(--gold); background: #faf5ea; }
+  .callout.pending { border-left-color: var(--rose); background: #fbf0ef; }
+  .tag {
+    display: inline-block;
+    border-radius: 2mm;
+    padding: .5mm 2mm;
+    font-size: 8pt;
+    font-weight: 700;
+    color: var(--accent-dark);
+    background: #e2f0ed;
+    white-space: nowrap;
+  }
+  .tag.plan { color: #74541b; background: #f7edda; }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 3mm; }
+  .card {
+    border: .35mm solid var(--line);
+    border-radius: 2mm;
+    padding: 3mm 4mm;
+    break-inside: avoid;
+  }
+  .card h3 { margin-top: 0; }
+  table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 9.2pt; }
+  th, td { padding: 1.35mm 2mm; border: .3mm solid var(--line); text-align: left; vertical-align: top; }
+  th { background: #eaf1f1; color: var(--accent-dark); }
+  .small { color: var(--muted); font-size: 8.5pt; }
+  .diagram { border: .35mm solid var(--line); border-radius: 2mm; padding: 3mm; background: #fbfdfd; margin: 3mm 0 4mm; }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .wireframe {
+    font: 9pt/1.4 Consolas, "Courier New", monospace;
+    white-space: pre;
+    background: #142832;
+    color: #e4efed;
+    border-radius: 2mm;
+    padding: 5mm;
+    margin: 3mm 0 4mm;
+  }
+  .pill { color: var(--accent-dark); font-weight: 700; }
+  .footer-note { position: absolute; bottom: 0; left: 0; color: #73828e; font-size: 8pt; }
+  .tight li { margin-bottom: .5mm; }
+  @media screen {
+    body { max-width: 210mm; margin: 10mm auto; padding: 0 17mm; }
+    .page { margin-bottom: 12mm; }
+  }
+</style>
+</head>
+<body>
+
+<section class="page cover">
+  <div class="eyebrow">Documento de diseño de videojuego · GDD</div>
+  <h1>DEEPER</h1>
+  <div class="subtitle">Aventura de acción, exploración y minería en 2D</div>
+  <div class="rule"></div>
+  <div class="cover-meta">
+    <strong>Versión:</strong> 0.1 · borrador de diseño<br>
+    <strong>Fecha:</strong> 3 de noviembre de 2026<br>
+    <strong>Motor:</strong> Godot 4.7<br>
+    <strong>Nombre provisional:</strong> basado en el nombre actual del proyecto
+  </div>
+  <p class="cover-note">Este documento distingue lo implementado de las propuestas y decisiones pendientes. Actualizarlo junto con la evolución del proyecto en las próximas evaluaciones.</p>
+</section>
+
+<section class="page">
+  <div class="eyebrow">5.1 · 5.2</div>
+  <h2><span class="section-number">01</span>Identidad y concepto</h2>
+  <h3>5.1. Identificación del videojuego</h3>
+  <table>
+    <tr><th>Elemento</th><th>Definición</th></tr>
+    <tr><td>Nombre</td><td><strong>DEEPER</strong> (provisional; nombre de la carpeta/proyecto).</td></tr>
+    <tr><td>Género</td><td>Aventura de acción y exploración 2D con combate, recolección y minería.</td></tr>
+    <tr><td>Plataforma objetivo</td><td>PC con teclado y ratón; Windows como primer objetivo provisional. No se encontró una configuración de exportación que confirme la plataforma final.</td></tr>
+    <tr><td>Público objetivo</td><td>Personas que disfrutan aventuras de fantasía en 2D, exploración, herramientas y progresión mediante objetos. La clasificación por edad está pendiente.</td></tr>
+    <tr><td>Descripción breve</td><td>El jugador guía a Little Knight por escenarios de fantasía, combate con armas orientadas al ratón, extrae minerales con un pico y reúne objetos para avanzar.</td></tr>
+  </table>
+
+  <h3>5.2. Concepto general</h3>
+  <p class="lead">DEEPER convierte la exploración de un mundo de fantasía en una combinación de combate directo y recolección activa: el jugador no solo encuentra recursos, también debe usar correctamente sus herramientas para obtenerlos.</p>
+  <div class="grid">
+    <div class="card"><h3>¿Qué controla?</h3><p>A Little Knight, un personaje visto desde arriba en un mundo 2D. Se mueve con teclado y apunta herramientas y armas hacia el ratón.</p></div>
+    <div class="card"><h3>¿Qué hace?</h3><p>Recorre el escenario, recoge y organiza objetos, combate con espada o arco, mina vetas de mineral y habla con personajes.</p></div>
+    <div class="card"><h3>¿Qué busca?</h3><p><span class="tag plan">Objetivo de diseño</span> Completar la exploración del nivel y reunir los recursos u objetivos necesarios para llegar a su salida.</p></div>
+    <div class="card"><h3>¿Qué lo desafía?</h3><p>Enemigos y peligros del entorno previstos, la gestión de salud y energía, y la ejecución manual de golpes de minería mediante giros del pico.</p></div>
+  </div>
+  <div class="callout pending"><strong>Alcance actual:</strong> el proyecto contiene una zona de pruebas y escenas de nivel, además de sistemas funcionales de personaje, inventario, armas, minería y diálogo. Aún no se observa una campaña completa ni una meta de nivel implementada.</div>
+  <div class="footer-note">DEEPER · GDD 0.1 · Borrador basado en el estado actual del proyecto</div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">5.3 · 5.4 · 5.5</div>
+  <h2><span class="section-number">02</span>Mundo, personaje y objetivo</h2>
+  <h3>5.3. Historia o contexto</h3>
+  <p>La historia todavía no está definida como una trama completa. El prototipo presenta a Little Knight en un entorno de fantasía donde puede encontrar minerales y conversar con un Minero. La primera interacción de diálogo es una bienvenida/tutorial breve que invita a hablar y explica que el diálogo puede ampliarse.</p>
+  <p><span class="tag plan">Propuesta narrativa</span> El caballero explora una región desconocida para descubrir sus recursos y abrirse camino entre zonas cada vez más exigentes. El Minero puede servir como primer guía y punto de partida para introducir objetivos y contexto local. La motivación principal y el conflicto central quedan pendientes de aprobación.</p>
+
+  <h3>5.4. Personaje principal: Little Knight</h3>
+  <table>
+    <tr><th>Aspecto</th><th>Descripción</th></tr>
+    <tr><td>Identidad</td><td>Little Knight es el nombre de trabajo usado por el personaje y sus archivos; su nombre narrativo final está pendiente.</td></tr>
+    <tr><td>Presentación</td><td>Caballero pequeño de fantasía, animado con sprites pixel art de reposo y caminata en varias direcciones.</td></tr>
+    <tr><td>Movimiento</td><td>Movimiento en ocho direcciones con WASD. Velocidad de referencia actual: 200 unidades por segundo.</td></tr>
+    <tr><td>Estado</td><td>Salud máxima y energía máxima configuradas en 100. La interfaz incluye barras para ambos valores.</td></tr>
+    <tr><td>Acciones</td><td>Apuntar con el ratón; atacar con arma equipada; minar; recoger objetos; usar consumibles; abrir inventario y hotbar; iniciar diálogos cercanos.</td></tr>
+  </table>
+  <h3>Controles de referencia del prototipo</h3>
+  <table>
+    <tr><th>Entrada</th><th>Acción</th></tr>
+    <tr><td>W / A / S / D</td><td>Desplazarse en el escenario.</td></tr>
+    <tr><td>Ratón + clic izquierdo</td><td>Apuntar y atacar con el arma equipada.</td></tr>
+    <tr><td>Clic derecho</td><td>Usar el consumible seleccionado.</td></tr>
+    <tr><td>E / 1–5</td><td>Abrir o cerrar inventario / seleccionar un espacio de hotbar.</td></tr>
+    <tr><td>F</td><td>Hablar con un interactuable cercano o recoger un objeto del suelo.</td></tr>
+  </table>
+  <h3>5.5. Objetivo del videojuego</h3>
+  <p><strong>Objetivo propuesto:</strong> explorar la zona, superar peligros, reunir los recursos requeridos y alcanzar la salida.</p>
+  <div class="callout pending"><strong>Victoria/derrota:</strong> se propone ganar al completar el objetivo y perder al llegar a cero de salud. Ninguna condición ni pantalla final está implementada; las reglas deben validarse.</div>
+  <div class="footer-note">DEEPER · GDD 0.1 · Propuesta separada de funciones implementadas</div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">5.6</div>
+  <h2><span class="section-number">03</span>Mecánicas principales</h2>
+  <table>
+    <tr><th>Mecánica</th><th>Comportamiento / estado</th></tr>
+    <tr><td>Exploración y movimiento</td><td>Movimiento 2D en ocho direcciones mediante WASD; el personaje cambia sus animaciones según la dirección.</td></tr>
+    <tr><td>Apuntado</td><td>Las armas siguen la dirección del ratón, con un punto de pivote cerca del personaje.</td></tr>
+    <tr><td>Combate cuerpo a cuerpo</td><td>La espada realiza un arco de ataque con hitbox temporal. El daño y el intervalo se leen de los datos del objeto. La espada de madera de referencia causa 3 de daño.</td></tr>
+    <tr><td>Combate a distancia</td><td>El arco dispara un proyectil en la dirección apuntada. El arco inicial de referencia causa 1 de daño; la velocidad de ataque se configura por objeto.</td></tr>
+    <tr><td>Minería manual</td><td>El jugador gira el pico alrededor del personaje. La velocidad angular debe superar el umbral del objeto para golpear minerales; cada nodo tiene un intervalo entre impactos. El pico de madera de referencia causa 10 de daño y Ruby tiene 50 de salud.</td></tr>
+    <tr><td>Daño a minerales</td><td>Un nodo minable reproduce un destello y temblor al recibir daño; al romperse genera un drop según sus datos.</td></tr>
+    <tr><td>Salud y energía</td><td>El jugador recibe daño y tiene barras de salud y energía. Los consumibles pueden recuperar ambos atributos.</td></tr>
+    <tr><td>Inventario y hotbar</td><td>Objetos apilables con límites definidos en datos, selección rápida en cinco posiciones, transferencia entre espacios y equipamiento dinámico.</td></tr>
+    <tr><td>Objetos del mundo</td><td>Los drops se recogen al interactuar; al iniciar la recogida se acercan al jugador y se añaden al inventario.</td></tr>
+    <tr><td>Diálogo</td><td>Personajes interactuables cercanos inician conversaciones editables mediante Dialogue Manager.</td></tr>
+    <tr><td>Obstáculos / daño ambiental</td><td>La zona de pruebas contiene áreas que aplican daño u otro efecto. No se observa aún un catálogo completo de trampas.</td></tr>
+  </table>
+  <h3>Datos de objetos usados como referencia</h3>
+  <table>
+    <tr><th>Objeto</th><th>Tipo</th><th>Valores observados</th></tr>
+    <tr><td>Espada de madera</td><td>Melee</td><td>3 daño · intervalo 0,75 s</td></tr>
+    <tr><td>Arco inicial</td><td>A distancia</td><td>1 daño · intervalo 1 s</td></tr>
+    <tr><td>Pico de madera</td><td>Herramienta</td><td>10 daño · umbral de giro 2,5 rad/s · intervalo 0,75 s</td></tr>
+    <tr><td>Ruby</td><td>Mineral</td><td>50 salud · 1 unidad de drop · apilable hasta 10</td></tr>
+    <tr><td>Mini poti</td><td>Consumible</td><td>+15 salud · +5 energía · apilable hasta 5</td></tr>
+  </table>
+  <p class="small">Los valores son los configurados actualmente en los datos del proyecto; sirven como punto de partida y no como balance final. En el JSON, la categoría de combate cuerpo a cuerpo se identifica como <code>melee</code>.</p>
+  <div class="footer-note">DEEPER · GDD 0.1 · Mecánicas y valores sujetos a balance</div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">5.7</div>
+  <h2><span class="section-number">04</span>Core Loop</h2>
+  <p>El ciclo de juego combina desplazamiento, encuentros, recolección y preparación del personaje. La minería agrega una interacción de habilidad: para extraer recursos, el jugador debe mover físicamente el ratón en un giro con velocidad suficiente.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 760 470" role="img" aria-label="Diagrama del ciclo principal de juego">
+      <defs>
+        <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#147d78"/></marker>
+      </defs>
+      <g fill="#eaf3f1" stroke="#147d78" stroke-width="2">
+        <rect x="260" y="12" width="240" height="58" rx="14"/>
+        <rect x="500" y="105" width="240" height="58" rx="14"/>
+        <rect x="500" y="247" width="240" height="58" rx="14"/>
+        <rect x="260" y="340" width="240" height="58" rx="14"/>
+        <rect x="20" y="247" width="240" height="58" rx="14"/>
+        <rect x="20" y="105" width="240" height="58" rx="14"/>
+      </g>
+      <g font-family="Segoe UI, Arial" text-anchor="middle" fill="#172534">
+        <text x="380" y="37" font-size="16" font-weight="700">1 · Explorar</text><text x="380" y="56" font-size="12">recorrer el entorno</text>
+        <text x="620" y="130" font-size="16" font-weight="700">2 · Detectar desafío</text><text x="620" y="149" font-size="12">mineral, peligro o personaje</text>
+        <text x="620" y="272" font-size="16" font-weight="700">3 · Actuar</text><text x="620" y="291" font-size="12">combatir, minar o interactuar</text>
+        <text x="380" y="365" font-size="16" font-weight="700">4 · Obtener recursos</text><text x="380" y="384" font-size="12">recoger y gestionar objetos</text>
+        <text x="140" y="272" font-size="16" font-weight="700">5 · Prepararse</text><text x="140" y="291" font-size="12">equipar y usar consumibles</text>
+        <text x="140" y="130" font-size="16" font-weight="700">6 · Avanzar</text><text x="140" y="149" font-size="12">buscar el siguiente objetivo</text>
+      </g>
+      <g fill="none" stroke="#147d78" stroke-width="3" marker-end="url(#arrow)">
+        <path d="M500 55 C570 66 604 77 620 104"/>
+        <path d="M680 163 L680 244"/>
+        <path d="M570 305 C534 328 496 340 484 342"/>
+        <path d="M260 370 C188 359 154 332 140 306"/>
+        <path d="M80 246 L80 166"/>
+        <path d="M260 118 C302 90 334 75 350 72"/>
+      </g>
+      <path d="M180 190 C280 240 455 240 555 190" fill="none" stroke="#c89542" stroke-width="2" stroke-dasharray="7 6"/>
+      <text x="380" y="220" text-anchor="middle" font-family="Segoe UI, Arial" font-size="12" fill="#74541b">repetir el ciclo con nuevos objetivos</text>
+    </svg>
+  </div>
+  <h3>Explicación del ciclo</h3>
+  <ol>
+    <li>El jugador explora y localiza recursos, peligros o personajes.</li>
+    <li>Elige la respuesta: espada/arco para combatir, pico para minar o interacción para hablar/recoger.</li>
+    <li>Recibe recursos o información y los administra desde el inventario y la hotbar.</li>
+    <li>Se prepara y continúa hacia otra zona o el objetivo del nivel.</li>
+  </ol>
+  <div class="callout proposal"><strong>Ritmo buscado:</strong> alternar movimiento y descubrimiento con momentos breves de acción, de forma que cada hallazgo pueda mejorar las opciones del jugador o habilitar el avance.</div>
+  <div class="footer-note">DEEPER · GDD 0.1 · Ciclo de diseño propuesto sobre sistemas existentes</div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">5.8 · 5.9</div>
+  <h2><span class="section-number">05</span>Desafíos y progresión</h2>
+  <h3>5.8. Enemigos, obstáculos o desafíos</h3>
+  <table>
+    <tr><th>Desafío</th><th>Comportamiento previsto</th><th>Estado</th></tr>
+    <tr><td>Nodos minerales</td><td>Bloquean el paso y requieren un pico. El jugador debe mantener el giro por encima del umbral para extraerlos; los golpes tienen un intervalo definido.</td><td><span class="tag">Implementado</span></td></tr>
+    <tr><td>Zonas dañinas</td><td>Áreas del escenario aplican daño o un efecto al entrar en contacto, obligando a evitar o atravesar con cuidado.</td><td><span class="tag">Prototipo</span></td></tr>
+    <tr><td>Enemigos</td><td><span class="tag plan">Diseño pendiente</span> Enemigos básicos pueden patrullar, detectar al jugador, acercarse y atacar; derrotarlos con espada o arco abre el paso.</td><td>Sin IA de enemigo identificada en el proyecto actual.</td></tr>
+    <tr><td>Gestión de recursos</td><td>La salud y la energía limitan los errores y el uso de recursos. Los consumibles restauran parte de estos valores.</td><td><span class="tag">Parcial</span></td></tr>
+    <tr><td>Diálogo / orientación</td><td>El Minero introduce información contextual y puede orientar sobre controles u objetivos.</td><td><span class="tag">Prototipo</span></td></tr>
+    <tr><td>Geografía y recorrido</td><td><span class="tag plan">Diseño pendiente</span> Pasajes, obstáculos y zonas de peligro deben dirigir al jugador entre descubrimientos y objetivo final.</td><td>Escenas de tilemap existentes; recorrido final pendiente.</td></tr>
+  </table>
+
+  <h3>5.9. Sistema de puntuación o progresión</h3>
+  <div class="callout"><strong>Variable de progreso para las próximas evaluaciones:</strong> cantidad acumulada de minerales recolectados, registrada por tipo (por ejemplo, Ruby). Permite medir exploración y extracción, además de utilizarse en objetivos de nivel.</div>
+  <ul>
+    <li><strong>Ya disponible:</strong> el inventario conserva cantidades de objetos apilables; los minerales entran como objetos recogibles.</li>
+    <li><strong>Aún no disponible:</strong> contador de puntuación, experiencia, guardado de estadísticas entre niveles, tablero de resultados y objetivos que consulten ese contador.</li>
+    <li><strong>Propuesta de evaluación:</strong> mostrar “Ruby recolectado” como contador de misión; al completar una cantidad objetivo, habilitar una puerta o salida. Mantener el inventario como fuente del recuento para evitar duplicar datos.</li>
+    <li><strong>Medidas secundarias posibles:</strong> salud restante, consumibles usados y objetivos completados. No son sistemas implementados hoy.</li>
+  </ul>
+  <div class="callout pending"><strong>Decisión pendiente:</strong> determinar si perder toda la salud reinicia el nivel, devuelve al último punto de control o solo muestra Game Over; también definir si los recursos se conservan tras perder.</div>
+  <div class="footer-note">DEEPER · GDD 0.1 · Progresión actual basada en cantidades del inventario</div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">5.10</div>
+  <h2><span class="section-number">06</span>Boceto del nivel</h2>
+  <p>El proyecto incluye una zona de pruebas con jugador, hotbar/inventario, drops, nodos Ruby, un Minero y zonas de daño. También hay escenas de tutorial y nivel que usan tilemaps. El siguiente esquema es un <strong>boceto de planificación</strong> para convertir esos elementos en un recorrido legible; no representa un nivel final ya terminado.</p>
+  <div class="diagram">
+    <svg viewBox="0 0 760 400" role="img" aria-label="Boceto conceptual del nivel de prueba">
+      <defs>
+        <marker id="routeArrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L0,6 L9,3 z" fill="#147d78"/></marker>
+        <pattern id="danger" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+          <rect width="5" height="10" fill="#f3dddd"/><rect x="5" width="5" height="10" fill="#fff5f4"/>
+        </pattern>
+      </defs>
+      <rect x="15" y="15" width="730" height="365" rx="12" fill="#f5f7f2" stroke="#9eaaa5" stroke-width="2"/>
+      <path d="M35 275 C135 270 150 220 245 225 S365 295 450 250 S560 160 710 150" fill="none" stroke="#b8cdbd" stroke-width="42" stroke-linecap="round"/>
+      <path d="M52 274 C137 270 158 225 245 228 S365 291 450 252 S565 165 690 153" fill="none" stroke="#147d78" stroke-width="4" stroke-dasharray="10 8" marker-end="url(#routeArrow)"/>
+      <rect x="175" y="74" width="112" height="48" rx="7" fill="url(#danger)" stroke="#a64e4e" stroke-width="2"/>
+      <rect x="400" y="110" width="110" height="48" rx="7" fill="url(#danger)" stroke="#a64e4e" stroke-width="2"/>
+      <g font-family="Segoe UI, Arial" text-anchor="middle" font-size="13" fill="#172534">
+        <text x="78" y="312" font-weight="700">INICIO</text><text x="78" y="330">Little Knight</text>
+        <text x="230" y="61" font-weight="700">Peligro</text><text x="230" y="96">zona de daño</text>
+        <text x="365" y="227" font-size="23">◆</text><text x="365" y="206" font-weight="700">Ruby</text>
+        <text x="458" y="96" font-weight="700">Peligro</text><text x="458" y="132">zona de daño</text>
+        <text x="574" y="212" font-size="23">●</text><text x="574" y="190" font-weight="700">Minero</text>
+        <text x="696" y="121" font-weight="700">META</text><text x="696" y="139">salida</text>
+        <text x="111" y="183" fill="#566879">camino inicial</text>
+        <text x="335" y="330" fill="#566879">desvío para reunir recursos</text>
+      </g>
+      <g fill="#627c6d">
+        <path d="M105 105 l18 -30 18 30z"/><path d="M125 105 l22 -38 22 38z"/>
+        <path d="M570 72 l18 -30 18 30z"/><path d="M594 72 l22 -38 22 38z"/>
+        <path d="M88 225 l15 -25 15 25z"/><path d="M635 286 l18 -30 18 30z"/>
+      </g>
+    </svg>
+  </div>
+  <h3>Lectura del recorrido</h3>
+  <ol>
+    <li><strong>Inicio:</strong> entregar control del personaje y un área segura para probar movimiento, apuntado e inventario.</li>
+    <li><strong>Primer desafío:</strong> introducir una zona peligrosa que se pueda reconocer y evitar.</li>
+    <li><strong>Recurso opcional:</strong> presentar un nodo Ruby para enseñar el giro manual del pico y la recogida del drop.</li>
+    <li><strong>Orientación:</strong> ubicar al Minero cerca de un punto de decisión para explicar el objetivo.</li>
+    <li><strong>Meta:</strong> terminar en una salida claramente visible; su activación dependerá del objetivo de recolección que se defina.</li>
+  </ol>
+  <p class="small">El boceto usa símbolos y etiquetas, no escala real. Al construir el nivel se deberán definir dimensiones, colisiones, posiciones exactas, señalización y ubicación de enemigos.</p>
+  <div class="footer-note">DEEPER · GDD 0.1 · Boceto conceptual, pendiente de validación en juego</div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">5.11</div>
+  <h2><span class="section-number">07</span>Interfaz de usuario</h2>
+  <p>El prototipo dispone de indicadores de salud y energía en el personaje y de una interfaz con inventario y hotbar. El siguiente esquema organiza esos elementos como referencia; las posiciones son una propuesta de HUD y deben contrastarse con el encuadre del juego.</p>
+  <div class="wireframe">┌──────────────────────────────────────────────────────────────┐
+│ SALUD  [██████████]      ENERGÍA  [████████░░]                │
+│                                                              │
+│                                                              │
+│                      ÁREA DE JUEGO                           │
+│            Little Knight · escenario · objetos               │
+│                                                              │
+│                                                              │
+│  Objetivo: reunir Ruby  0/3                                  │
+│                  [1] [2] [3] [4] [5]                        │
+└──────────────────────────────────────────────────────────────┘
+                      HUD propuesto</div>
+  <h3>Componentes</h3>
+  <ul>
+    <li><strong>Salud y energía:</strong> barras actuales vinculadas a atributos del personaje.</li>
+    <li><strong>Hotbar:</strong> cinco posiciones seleccionables con teclas 1–5; resaltar el espacio activo y mostrar el icono/cantidad.</li>
+    <li><strong>Inventario:</strong> panel que se abre con E; permite organizar y mover objetos entre espacios.</li>
+    <li><strong>Objetivo activo:</strong> <span class="tag plan">Propuesta</span> contador contextual de recursos u objetivos del nivel.</li>
+    <li><strong>Interacción:</strong> mostrar una indicación breve de F cuando el personaje esté cerca de un NPC o un objeto interactuable.</li>
+  </ul>
+  <h3>Interfaces previstas</h3>
+  <p><span class="pill">Menú principal · pausa · opciones · Game Over · victoria</span> son pantallas recomendadas para completar el flujo del juego; no se identificaron como implementadas en el prototipo inspeccionado.</p>
+  <div class="callout proposal"><strong>Prioridad de legibilidad:</strong> mantener visibles los indicadores durante el juego, no tapar el personaje ni los objetos interactuables y asegurar que la selección de hotbar sea fácil de distinguir.</div>
+  <div class="footer-note">DEEPER · GDD 0.1 · HUD de referencia; ubicación sujeta a prueba</div>
+</section>
+
+<section class="page">
+  <div class="eyebrow">5.12 · 5.13</div>
+  <h2><span class="section-number">08</span>Dirección artística y sonido</h2>
+  <h3>5.12. Dirección artística</h3>
+  <table>
+    <tr><th>Elemento</th><th>Dirección</th></tr>
+    <tr><td>Estilo gráfico</td><td>Pixel art 2D de fantasía. El personaje usa spritesheets de 16×32 píxeles para animaciones; parte de los tiles y recursos del proyecto siguen una escala pixel art pequeña.</td></tr>
+    <tr><td>Personajes</td><td>Silhuetas compactas y expresivas, con animaciones de reposo y movimiento orientadas por dirección. Herramientas y armas se dibujan como sprites separados junto al personaje.</td></tr>
+    <tr><td>Escenarios</td><td>Tilemaps de aventura/fantasía. Las escenas incluyen referencias a un entorno de camping y a niveles construidos con tiles.</td></tr>
+    <tr><td>Color y ambiente</td><td><span class="tag plan">Propuesta</span> Usar tonos naturales de bosque y piedra para exploración, reservando colores saturados como el rojo Ruby y acentos cálidos para recursos, peligros y elementos de interfaz.</td></tr>
+    <tr><td>Interfaz y tipografía</td><td>Interfaz de fantasía con marcos ornamentales e iconos. El proyecto incluye tipografías de fantasía; priorizar contraste y lectura sobre la decoración.</td></tr>
+    <tr><td>Referentes</td><td>La petición inicial menciona Terraria como referencia para la sensación de armas y combate. Se toma como referencia de género y lectura mecánica, no como objetivo de copiar arte, personajes o contenido.</td></tr>
+  </table>
+  <p class="small">Todo recurso externo deberá tener licencia compatible con el uso previsto. La paleta y las reglas finales de producción visual siguen pendientes de definición.</p>
+
+  <h3>5.13. Sonido</h3>
+  <p>No se observó una implementación de audio propia del juego en los sistemas inspeccionados. Se propone preparar una identidad sonora clara y breve, con respuesta distinta para acciones importantes.</p>
+  <table>
+    <tr><th>Elemento</th><th>Necesidad de diseño</th></tr>
+    <tr><td>Ambiente y música</td><td>Música de exploración de fantasía y capas ambientales discretas para diferenciar zonas.</td></tr>
+    <tr><td>Movimiento</td><td>Pasos suaves con variación según el terreno, si el diseño lo requiere.</td></tr>
+    <tr><td>Combate</td><td>Sonidos diferenciados para swing de espada, impacto, arco y lanzamiento/impacto de flecha.</td></tr>
+    <tr><td>Minería</td><td>Golpe de pico, impacto sobre mineral, feedback al superar el golpe y sonido de ruptura/drop.</td></tr>
+    <tr><td>Interfaz y objetos</td><td>Recoger objeto, consumir poción, cambiar selección de hotbar, abrir/cerrar inventario y confirmar interacción.</td></tr>
+    <tr><td>Daño y progreso</td><td>Recibir daño, estado crítico, completar objetivo, victoria y derrota.</td></tr>
+    <tr><td>Diálogo</td><td>Señal discreta al iniciar conversación y, opcionalmente, voz no verbal o sonidos de texto.</td></tr>
+  </table>
+  <div class="footer-note">DEEPER · GDD 0.1 · Fin del documento</div>
+</section>
+
+</body>
+</html>

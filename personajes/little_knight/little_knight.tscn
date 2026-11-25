@@ -354,6 +354,8 @@ radius = 24.083189
 radius = 14.0
 
 [node name="little_knight" type="CharacterBody2D" unique_id=1325740609]
+collision_layer = 1
+collision_mask = 3
 script = ExtResource("1_v2ydc")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1720321722]
@@ -418,6 +420,7 @@ scale = Vector2(0.7, 0.7)
 
 [node name="Area2D" type="Area2D" parent="baseDireccion/pivoteAnimacion" unique_id=88682237]
 collision_layer = 0
+collision_mask = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="baseDireccion/pivoteAnimacion/Area2D" unique_id=1887555354]
 position = Vector2(25, 0)

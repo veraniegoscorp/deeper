@@ -6,6 +6,8 @@
 [ext_resource type="PackedScene" uid="uid://dowupoys00cng" path="res://escenas/items/itemdrop.tscn" id="5_7l5v4"]
 [ext_resource type="Texture2D" uid="uid://dkjpw6ydvmi" path="res://assets/menu assets/spell_book/icons/Icon_01.png" id="5_yyd28"]
 [ext_resource type="Script" uid="uid://c5uni0q3f8h6c" path="res://escenas/TESTGROUND/area_2d.gd" id="6_yyd28"]
+[ext_resource type="PackedScene" path="res://escenas/items/mineral_node.tscn" id="7_mineral"]
+[ext_resource type="PackedScene" uid="uid://b5762ns17q7xv" path="res://escenas/dialogue/dialogue_interactable.tscn" id="8_dialogue"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
 radius = 15.033297
@@ -13,7 +15,7 @@ radius = 15.033297
 [node name="testground" type="Node2D" unique_id=615952678]
 
 [node name="Background" type="Sprite2D" parent="." unique_id=437390997]
-position = Vector2(432, 245)
+position = Vector2(534, 237)
 scale = Vector2(3.442967, 2.5453157)
 texture = ExtResource("1_ok7r1")
 
@@ -31,12 +33,12 @@ position = Vector2(390, 183)
 item_quantity = 3
 
 [node name="itemdrop7" parent="." unique_id=1439398757 instance=ExtResource("5_7l5v4")]
-position = Vector2(333, 128)
+position = Vector2(256, 320)
+item_id = "pico de madera"
 item_quantity = 3
 
 [node name="itemdrop4" parent="." unique_id=7980843 instance=ExtResource("5_7l5v4")]
 position = Vector2(416, 83)
-item_id = "pico de madera"
 
 [node name="itemdrop5" parent="." unique_id=830917349 instance=ExtResource("5_7l5v4")]
 position = Vector2(277, 90)
@@ -55,6 +57,26 @@ item_id = "espada de madera"
 [node name="itemdrop9" parent="." unique_id=627887059 instance=ExtResource("5_7l5v4")]
 position = Vector2(90, 196)
 item_id = "arco inicial"
+
+[node name="ruby" parent="." unique_id=949275591 instance=ExtResource("7_mineral")]
+position = Vector2(350, 220)
+
+[node name="ruby2" parent="." unique_id=1608947246 instance=ExtResource("7_mineral")]
+position = Vector2(492, 220)
+
+[node name="ruby3" parent="." unique_id=1422546347 instance=ExtResource("7_mineral")]
+position = Vector2(467, 221)
+
+[node name="ruby4" parent="." unique_id=1615633747 instance=ExtResource("7_mineral")]
+position = Vector2(428, 222)
+
+[node name="ruby5" parent="." unique_id=516387342 instance=ExtResource("7_mineral")]
+position = Vector2(388, 221)
+
+[node name="dialogue_interactable" parent="." unique_id=1321408404 instance=ExtResource("8_dialogue")]
+position = Vector2(720, 251)
+dialogue_file = "res://data/dialogues/primer_contacto.dialogue"
+start_cue = "inicio"
 
 [node name="damage_zone" type="Node2D" parent="." unique_id=2051286281]
 

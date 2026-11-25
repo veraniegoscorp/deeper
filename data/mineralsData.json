@@ -1,5 +1,12 @@
 {
 	"ruby": {
-		"health": 50.0
+		"itemcategory": "mineral",
+		"health": 50,
+		"stacksize": 10,
+		"drop_quantity": 1,
+		"world_scale": 0.8,
+		"collision_radius": 6.0,
+		"description": "una gema roja es muy hermosa",
+		"icon_path": "res://assets/minerals/Icon34.png"
 	}
 }

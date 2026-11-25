@@ -11,6 +11,7 @@
 	"itemcategory": "picaxe",
 	"damage": 10,
 	"attack_speed": 0.75,
+	"mining_swing_speed": 2.5,
 	"stacksize": 1,
 	"description": "muy débil pero es capaz de minar lo básico como para progresar",
 	"icon_path": "res://assets/items/pico_de_madera.png"

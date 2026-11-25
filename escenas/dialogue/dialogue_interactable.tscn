@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://b5762ns17q7xv"]
+
+[ext_resource type="Script" uid="uid://c2cxwtgx1bk2b" path="res://codigo/dialogue/dialogue_interactable.gd" id="1_dialogue"]
+[ext_resource type="Texture2D" uid="uid://wmumocijkeii" path="res://personajes/little_knight/16x32 Idle-Sheet.png" id="2_character"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_character"]
+atlas = ExtResource("2_character")
+region = Rect2(0, 32, 16, 32)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_interaction"]
+radius = 40.0
+
+[node name="dialogue_interactable" type="Area2D" unique_id=1804716776]
+collision_layer = 0
+script = ExtResource("1_dialogue")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=858051797]
+texture_filter = 1
+scale = Vector2(2, 2)
+texture = SubResource("AtlasTexture_character")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1793476298]
+shape = SubResource("CircleShape2D_interaction")
+
+[node name="InteractionPrompt" type="Label" parent="." unique_id=1972096386]
+offset_left = -8.0
+offset_top = -48.0
+offset_right = 8.0
+offset_bottom = -24.0
+theme_override_font_sizes/font_size = 16
+text = "F"
+horizontal_alignment = 1

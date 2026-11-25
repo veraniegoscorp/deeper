@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://p5bpkmbabqdd"]
+
+[ext_resource type="PackedScene" uid="uid://duojg3rff1q6w" path="res://escenas/tilemaps/tilemaps.tscn" id="1_4w1ft"]
+
+[node name="Tutorial" type="Node2D" unique_id=851524627]
+
+[node name="Tilemaps" parent="." unique_id=1377235743 instance=ExtResource("1_4w1ft")]
+position = Vector2(3, 3)

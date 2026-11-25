@@ -22,7 +22,12 @@ func _ready() -> void:
 		return
 	$Sprite2D.texture = texture
 	var item_category := str(Jsondata.item_data[item_id].get("itemcategory", ""))
-	$Sprite2D.scale = Vector2(1.275, 1.275) if item_category in ["melee", "range"] else Vector2(0.5, 0.5)
+	if item_category == "picaxe":
+		$Sprite2D.scale = Vector2(1.275, 1.275) * 0.7
+	elif item_category in ["melee", "range"]:
+		$Sprite2D.scale = Vector2(1.275, 1.275)
+	else:
+		$Sprite2D.scale = Vector2(0.5, 0.5)
 
 func _physics_process(delta: float) -> void:
 	if not begin_picked_up:
