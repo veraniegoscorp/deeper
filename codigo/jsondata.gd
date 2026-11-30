@@ -5,6 +5,7 @@ var item_data: Dictionary
 func _ready() -> void:
 	item_data = loadData("res://data/itemdata.json")
 	item_data.merge(loadData("res://data/mineralsData.json"))
+	item_data.merge(loadData("res://data/arenaItems.json"))
 
 func loadData(file_path: String) -> Dictionary:
 	# 1. Comprobar si el archivo existe

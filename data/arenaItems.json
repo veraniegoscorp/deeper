@@ -1,0 +1,74 @@
+{
+	"espada de hierro": {
+		"itemcategory": "melee",
+		"damage": 5,
+		"attack_speed": 0.6,
+		"stacksize": 1,
+		"description": "Más filo, más rápida. Solo aparece en la arena.",
+		"icon_path": "res://assets/ui_assets(all_of_it)/Mini icons/Icon_09.png"
+	},
+	"arco largo": {
+		"itemcategory": "range",
+		"damage": 3,
+		"attack_speed": 0.8,
+		"stacksize": 1,
+		"description": "Flechas más fuertes. Solo aparece en la arena.",
+		"icon_path": "res://assets/items/104.png"
+	},
+	"corazon": {
+		"itemcategory": "powerup",
+		"effect": "heal",
+		"amount": 25,
+		"popup": "+25 vida",
+		"stacksize": 1,
+		"icon_path": "res://assets/ui_assets(all_of_it)/Mini icons/Icon_03.png"
+	},
+	"pocion de energia": {
+		"itemcategory": "powerup",
+		"effect": "energy",
+		"amount": 40,
+		"popup": "+40 energía",
+		"stacksize": 1,
+		"icon_path": "res://assets/ui_assets(all_of_it)/Mini icons/Icon_28.png"
+	},
+	"botas veloces": {
+		"itemcategory": "powerup",
+		"effect": "speed",
+		"amount": 0.12,
+		"popup": "+Velocidad",
+		"stacksize": 1,
+		"icon_path": "res://assets/ui_assets(all_of_it)/Mini icons/Icon_11.png"
+	},
+	"pluma de furia": {
+		"itemcategory": "powerup",
+		"effect": "attack_speed",
+		"amount": 0.15,
+		"popup": "+Vel. de ataque",
+		"stacksize": 1,
+		"icon_path": "res://assets/ui_assets(all_of_it)/Mini icons/Icon_23.png"
+	},
+	"estrella de fuerza": {
+		"itemcategory": "powerup",
+		"effect": "damage",
+		"amount": 2,
+		"popup": "+2 daño",
+		"stacksize": 1,
+		"icon_path": "res://assets/ui_assets(all_of_it)/Mini icons/Icon_01.png"
+	},
+	"cristal de vida": {
+		"itemcategory": "powerup",
+		"effect": "max_health",
+		"amount": 20,
+		"popup": "+20 vida máx.",
+		"stacksize": 1,
+		"icon_path": "res://assets/ui_assets(all_of_it)/Mini icons/Icon_17.png"
+	},
+	"frasco de aguante": {
+		"itemcategory": "powerup",
+		"effect": "max_energy",
+		"amount": 20,
+		"popup": "+20 energía máx.",
+		"stacksize": 1,
+		"icon_path": "res://assets/ui_assets(all_of_it)/Mini icons/Icon_27.png"
+	}
+}

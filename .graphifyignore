@@ -1,0 +1,8 @@
+.agents/
+.claude/
+.godot/
+addons/
+assets/
+fonts/
+graphify-out/
+*.tmp

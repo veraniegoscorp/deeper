@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://codigo/arena/arena.gd" id="1_arena"]
+[ext_resource type="PackedScene" uid="uid://c1gfd7mnlgixx" path="res://escenas/inventario/userinterface.tscn" id="2_ui"]
+
+[node name="Arena" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_arena")
+
+[node name="Floor" type="TileMapLayer" parent="."]
+
+[node name="Decor" type="Node2D" parent="."]
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Rocks" type="Node2D" parent="World"]
+y_sort_enabled = true
+
+[node name="Entities" type="Node2D" parent="World"]
+y_sort_enabled = true
+
+[node name="Spawner" type="MultiplayerSpawner" parent="."]
+spawn_path = NodePath("../World/Entities")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+
+[node name="userinterface" parent="." instance=ExtResource("2_ui")]

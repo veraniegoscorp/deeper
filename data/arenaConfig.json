@@ -1,0 +1,48 @@
+{
+	"rounds_to_win": 3,
+	"player_max_health": 100,
+	"player_max_energy": 100,
+	"player_speed": 120,
+	"energy_regen_per_second": 14,
+	"dash_energy_cost": 15,
+	"dash_cooldown": 0.8,
+	"energy_cost": { "melee": 6, "range": 9, "picaxe": 0 },
+	"starting_items": ["pico de madera"],
+	"weapon_damage": {
+		"pico de madera": 10,
+		"espada de madera": 10,
+		"arco inicial": 7,
+		"espada de hierro": 16,
+		"arco largo": 12
+	},
+	"rock_health": 20,
+	"rock_density": 0.6,
+	"rock_loot": [
+		{ "item": "", "weight": 44 },
+		{ "item": "corazon", "weight": 10 },
+		{ "item": "pocion de energia", "weight": 8 },
+		{ "item": "mini poti", "weight": 6 },
+		{ "item": "botas veloces", "weight": 5 },
+		{ "item": "pluma de furia", "weight": 5 },
+		{ "item": "estrella de fuerza", "weight": 4 },
+		{ "item": "cristal de vida", "weight": 3 },
+		{ "item": "frasco de aguante", "weight": 3 },
+		{ "item": "arco inicial", "weight": 4 },
+		{ "item": "espada de hierro", "weight": 4 },
+		{ "item": "arco largo", "weight": 4 }
+	],
+	"weapon_spawn_interval": 12,
+	"max_weapons_on_field": 2,
+	"weapon_pool": ["espada de madera", "arco inicial", "espada de hierro", "arco largo"],
+	"enemy_spawn_interval": 9,
+	"enemy_first_spawn_delay": 6,
+	"max_enemies": 3,
+	"enemy": {
+		"health": 30,
+		"speed": 48,
+		"contact_damage": 8,
+		"contact_cooldown": 0.9,
+		"aggro_range": 150
+	},
+	"enemy_rewards": ["botas veloces", "pluma de furia", "estrella de fuerza", "cristal de vida", "frasco de aguante"]
+}

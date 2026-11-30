@@ -109,6 +109,61 @@ func consume_hotbar_item(slot_index: int, amount: int = 1) -> bool:
 	inventory_updated.emit()
 	return true
 
+## Vacía inventario y hotbar (la arena lo usa al empezar cada ronda).
+func clear_all() -> void:
+	if held_item != null and is_instance_valid(held_item):
+		held_item.queue_free()
+	held_item = null
+	held_from_hotbar = false
+	held_from_index = -1
+	inventory.clear()
+	hotbar.clear()
+	selected_hotbar_slot = 0
+	inventory_updated.emit()
+	hotbar_selection_changed.emit()
+
+## Como add_item, pero llena primero la hotbar para poder usar el objeto al instante.
+## Devuelve la primera casilla de hotbar que recibió el objeto, o -1.
+func add_item_to_hotbar(item_name: String, item_quantity: int) -> int:
+	if item_quantity <= 0 or not Jsondata.item_data.has(item_name):
+		printerr("No se puede agregar el objeto a la hotbar: ", item_name)
+		return -1
+
+	var stack_size := int(Jsondata.item_data[item_name].get("stacksize", 1))
+	var remaining := item_quantity
+	var first_slot := -1
+
+	for slot_index in range(NUM_HOTBAR_SLOTS):
+		if remaining == 0:
+			break
+		if not hotbar.has(slot_index) or hotbar[slot_index][0] != item_name:
+			continue
+		var available := stack_size - int(hotbar[slot_index][1])
+		if available <= 0:
+			continue
+		var amount_to_add: int = min(available, remaining)
+		hotbar[slot_index][1] += amount_to_add
+		remaining -= amount_to_add
+		if first_slot < 0:
+			first_slot = slot_index
+
+	for slot_index in range(NUM_HOTBAR_SLOTS):
+		if remaining == 0:
+			break
+		if hotbar.has(slot_index):
+			continue
+		var amount_to_add: int = min(stack_size, remaining)
+		hotbar[slot_index] = [item_name, amount_to_add]
+		remaining -= amount_to_add
+		if first_slot < 0:
+			first_slot = slot_index
+
+	if remaining > 0:
+		add_item(item_name, remaining)
+	if first_slot >= 0:
+		inventory_updated.emit()
+	return first_slot
+
 func select_hotbar_slot(slot_index: int) -> void:
 	if slot_index < 0 or slot_index >= NUM_HOTBAR_SLOTS:
 		return
