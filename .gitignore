@@ -14,3 +14,7 @@ export_credentials.cfg
 .mono/
 data_*/
 mono_crash.*.json
+
+# Ejecutables exportados y ZIP de entrega (se suben aparte)
+exportar/
+entrega/

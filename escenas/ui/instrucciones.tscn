@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://escenas/ui/tema_deeper.tres" id="1_tema"]
+[ext_resource type="Script" path="res://codigo/ui/instrucciones.gd" id="2_script"]
+
+[node name="Instrucciones" type="PanelContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(290, 0)
+theme = ExtResource("1_tema")
+script = ExtResource("2_script")
+
+[node name="Contenido" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="Titulo" type="Label" parent="Contenido"]
+layout_mode = 2
+theme_type_variation = &"LabelOscuro"
+text = "Cómo jugar"
+horizontal_alignment = 1
+
+[node name="Objetivo" type="Label" parent="Contenido"]
+layout_mode = 2
+theme_type_variation = &"LabelOscuro"
+theme_override_colors/font_color = Color(0.55, 0.12, 0.08, 1)
+text = "Sobrevive 5 oleadas y derrota al Rey Slime."
+horizontal_alignment = 1
+
+[node name="Controles" type="Label" parent="Contenido"]
+layout_mode = 2
+theme_type_variation = &"LabelOscuro"
+text = "WASD: moverse      Ratón: apuntar
+Clic izquierdo: atacar con el arma
+1-5: cambiar arma   Clic derecho: poción
+E: inventario   Esc: pausa   F11: pantalla"
+
+[node name="Puntos" type="Label" parent="Contenido"]
+layout_mode = 2
+theme_type_variation = &"LabelOscuro"
+theme_override_colors/font_color = Color(0.4, 0.22, 0.06, 1)
+text = "Slime 10  Murciélago 15  Hechicero 25
+Rey Slime 500  Moneda 5  Oleada superada 50
+Mata seguido para combo x2 y x3"
+
+[node name="Volver" type="Button" parent="Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Volver"

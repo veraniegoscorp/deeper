@@ -18,7 +18,7 @@ El usuario escribe en español; el código, los comentarios, los nombres de nodo
   - Arena en red con dos instancias (cada una en su proceso): anfitrión `"$G" --headless --path . res://escenas/arena/arena_menu.tscn -- --host --bot --no-upnp`, cliente igual con `-- --join=127.0.0.1:24680 --bot`. Práctica: `-- --practice --bot`.
   - Para inspeccionar estado en pruebas, un script `extends SceneTree` lanzado con `-s` no puede usar los autoloads ni las clases de la arena con tipo estático (compila antes de que existan): accede a ellos sin tipo, por ejemplo con `root.get_node("PlayerInventory")`.
   - No pruebes como anfitrión sin `--no-upnp`: abre el puerto 24680 en el router real del usuario.
-- `project.godot` no define `run/main_scene`; la escena de pruebas con todos los sistemas es `escenas/TESTGROUND/testground.tscn`. Niveles en `escenas/LEVELS/` (`tutorial.tscn`, `nivel_1.tscn`).
+- La escena principal es `escenas/ui/menu_principal.tscn` (modo Supervivencia). La escena de pruebas del modo historia es `escenas/TESTGROUND/testground.tscn`. Niveles en `escenas/LEVELS/` (`tutorial.tscn`, `nivel_1.tscn`).
 - Input map: `up/down/left/right` (WASD), `inventory` (E), `pickup` (F, también inicia diálogo), `dash` (Espacio/Shift, arena), `toggle_fullscreen` (F11, global en `ArenaNetwork`), `show_controls` (F1, HUD de la arena).
 - El filtro de texturas por defecto del proyecto es Nearest (`rendering/textures/canvas_textures/default_texture_filter=0`), así que no hace falta poner `texture_filter` en cada nodo. Teclas 1–5 de la hotbar y clics del ratón se leen directamente en código, no en el input map.
 
@@ -74,3 +74,12 @@ Modo aparte de la historia, estilo Bomberman: cuadrícula con tocones indestruct
 - **Datos:** `data/arenaItems.json` (armas nuevas y mejoras con `itemcategory: "powerup"` y su `effect`; `Jsondata` lo fusiona) y `data/arenaConfig.json` (daño de armas en la arena, botín de rocas con pesos, tiempos de aparición, enemigos, rondas para ganar).
 - **Flags de desarrollo** (después de `--`): `--host`, `--join=CÓDIGO`, `--practice`, `--bot` (el caballero local juega solo), `--no-upnp`.
 - **Arte provisional:** los enemigos son la calavera `Mini icons/Icon_06.png`; rocas y tocones vienen de `assets/assets/11_Camping_16x16.png`.
+
+## Modo Supervivencia (`codigo/supervivencia/`, `escenas/supervivencia/`, `codigo/ui/`, `escenas/ui/`)
+
+Modo principal de la entrega: 5 oleadas (`data/oleadas.json`) y jefe final (Rey Slime). Flujo: menú → partida → Victoria o Game Over → reintentar o menú.
+- **Autoloads nuevos:** `GameManager` (puntaje con la señal `score_changed`, combo, récord en `user://records.cfg`, `cambiar_escena` con fundido) y `AudioManager` (música con fundido cruzado, pool de SFX, buses `Music`/`SFX`, opciones en `user://opciones.cfg`).
+- **Enemigos:** todos heredan de `EnemigoBase` (máquina de estados `enum Estado` + `match`). Capas: 1 mundo, 2 jugador, 3 enemigos.
+- **UI:** usa `tema_deeper.tres` y `EscaladorPixel` (escala entera, como la arena).
+- **Herramientas:** el arte y el audio propios salen de `herramientas/generar_assets.py`. `herramientas/empaquetar_entrega.py` arma el ZIP de entrega. F9 salta la oleada, solo en builds de debug.
+- **Exportar:** `"$G" --headless --path . --export-release "Windows Desktop" exportar/windows/DEEPER.exe`.

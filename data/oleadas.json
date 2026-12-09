@@ -1,0 +1,50 @@
+{
+	"descanso_entre_oleadas": 4.0,
+	"bonus_por_oleada": 50,
+	"aumento_vida_por_oleada": 0.12,
+	"aumento_velocidad_por_oleada": 0.07,
+	"reduccion_intervalo_por_aparicion": 0.96,
+	"intervalo_minimo": 0.45,
+	"oleadas": [
+		{
+			"nombre": "Los slimes despiertan",
+			"enemigos": {"slime": 6},
+			"intervalo": 1.6,
+			"max_vivos": 4
+		},
+		{
+			"nombre": "Alas en la noche",
+			"enemigos": {"slime": 7, "murcielago": 5},
+			"intervalo": 1.4,
+			"max_vivos": 6,
+			"recompensa": "espada de hierro"
+		},
+		{
+			"nombre": "Magia oscura",
+			"enemigos": {"slime": 6, "murcielago": 5, "hechicero": 3},
+			"intervalo": 1.2,
+			"max_vivos": 7,
+			"recompensa": "arco largo"
+		},
+		{
+			"nombre": "La horda",
+			"enemigos": {"slime": 9, "murcielago": 8, "hechicero": 5},
+			"intervalo": 0.95,
+			"max_vivos": 9,
+			"recompensa": "mini poti"
+		},
+		{
+			"nombre": "¡El Rey Slime!",
+			"jefe": "rey_slime",
+			"enemigos": {"slime": 4, "murcielago": 4, "hechicero": 2},
+			"intervalo": 3.0,
+			"max_vivos": 4
+		}
+	],
+	"botin": {
+		"probabilidad_corazon": 0.14,
+		"probabilidad_mejora": 0.06,
+		"probabilidad_pocion": 0.04,
+		"mejoras": ["botas veloces", "pluma de furia", "estrella de fuerza", "cristal de vida"]
+	}
+}

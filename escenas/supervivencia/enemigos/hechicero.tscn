@@ -1,0 +1,59 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://codigo/supervivencia/enemigos/hechicero.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/enemigos/hechicero_frames.tres" id="2_frames"]
+[ext_resource type="Texture2D" path="res://assets/efectos/sombra.png" id="3_sombra"]
+[ext_resource type="AudioStream" path="res://assets/audio/sfx/disparo_enemigo.wav" id="4_disparo"]
+
+[sub_resource type="CircleShape2D" id="forma_colision"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="forma_hitbox"]
+radius = 6.0
+
+[node name="Hechicero" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 5
+motion_mode = 1
+script = ExtResource("1_script")
+nombre_enemigo = "Hechicero"
+vida_maxima = 26
+velocidad = 32.0
+dano_contacto = 6
+puntos = 25
+radio_deteccion = 190.0
+monedas = 2
+color_particulas = Color(0.85, 0.3, 0.5, 1)
+
+[node name="Sombra" type="Sprite2D" parent="."]
+position = Vector2(0, 7)
+scale = Vector2(0.7, 0.7)
+texture = ExtResource("3_sombra")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, 0)
+sprite_frames = ExtResource("2_frames")
+animation = &"quieto"
+autoplay = "quieto"
+
+[node name="Colision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("forma_colision")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Forma" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 4)
+shape = SubResource("forma_hitbox")
+
+[node name="Vision" type="RayCast2D" parent="."]
+position = Vector2(0, -2)
+target_position = Vector2(60, 0)
+
+[node name="SonidoDisparo" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_disparo")
+max_distance = 420.0
+attenuation = 1.5
+bus = &"SFX"

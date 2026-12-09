@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://codigo/supervivencia/enemigos/rey_slime.gd" id="1_script"]
+[ext_resource type="SpriteFrames" path="res://assets/enemigos/rey_slime_frames.tres" id="2_frames"]
+[ext_resource type="Texture2D" path="res://assets/efectos/sombra.png" id="3_sombra"]
+
+[sub_resource type="CircleShape2D" id="forma_colision"]
+radius = 11.0
+
+[sub_resource type="CircleShape2D" id="forma_hitbox"]
+radius = 13.0
+
+[node name="ReySlime" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 1
+motion_mode = 1
+script = ExtResource("1_script")
+nombre_enemigo = "Rey Slime"
+vida_maxima = 350
+velocidad = 34.0
+dano_contacto = 15
+puntos = 500
+radio_deteccion = 999.0
+monedas = 15
+color_particulas = Color(1, 0.5, 0.8, 1)
+mostrar_barra_vida = false
+
+[node name="Sombra" type="Sprite2D" parent="."]
+position = Vector2(0, 11)
+scale = Vector2(1.8, 1.8)
+texture = ExtResource("3_sombra")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="."]
+position = Vector2(0, -4)
+sprite_frames = ExtResource("2_frames")
+animation = &"mover"
+autoplay = "mover"
+
+[node name="Colision" type="CollisionShape2D" parent="."]
+position = Vector2(0, 4)
+shape = SubResource("forma_colision")
+
+[node name="Hitbox" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="Forma" type="CollisionShape2D" parent="Hitbox"]
+position = Vector2(0, 4)
+shape = SubResource("forma_hitbox")

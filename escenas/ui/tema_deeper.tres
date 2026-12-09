@@ -1,0 +1,120 @@
+[gd_resource type="Theme" format=3]
+
+[ext_resource type="FontFile" path="res://fonts/FantasyRPGtext (size 12).ttf" id="1_fuente"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets(all_of_it)/Buttons/Button_03A_Normal.png" id="2_boton"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets(all_of_it)/Buttons/Button_03A_Selected.png" id="3_boton_sel"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets(all_of_it)/Buttons/Button_03A_Pressed.png" id="4_boton_pres"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets(all_of_it)/Background boxes/BGbox_05A.png" id="5_panel"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets(all_of_it)/Sliders & Bars/Slider01_Button.png" id="6_grabber"]
+[ext_resource type="FontFile" path="res://fonts/FantasyRPGtitle (size 17).ttf" id="7_titulo"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets(all_of_it)/Checkboxes/Checkbox_01A_On.png" id="8_check_on"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets(all_of_it)/Checkboxes/Checkbox_01A_Off.png" id="9_check_off"]
+
+[sub_resource type="StyleBoxTexture" id="boton_normal"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+texture = ExtResource("2_boton")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="boton_hover"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+texture = ExtResource("3_boton_sel")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="boton_presionado"]
+content_margin_left = 6.0
+content_margin_top = 3.0
+content_margin_right = 6.0
+content_margin_bottom = 3.0
+texture = ExtResource("4_boton_pres")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+
+[sub_resource type="StyleBoxTexture" id="panel"]
+content_margin_left = 14.0
+content_margin_top = 12.0
+content_margin_right = 14.0
+content_margin_bottom = 11.0
+texture = ExtResource("5_panel")
+texture_margin_left = 8.0
+texture_margin_top = 8.0
+texture_margin_right = 8.0
+texture_margin_bottom = 8.0
+
+[sub_resource type="StyleBoxFlat" id="slider_riel"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.25, 0.14, 0.08, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[sub_resource type="StyleBoxFlat" id="slider_relleno"]
+content_margin_top = 2.0
+content_margin_bottom = 2.0
+bg_color = Color(0.85, 0.6, 0.25, 1)
+corner_radius_top_left = 1
+corner_radius_top_right = 1
+corner_radius_bottom_right = 1
+corner_radius_bottom_left = 1
+
+[sub_resource type="StyleBoxEmpty" id="vacio"]
+
+[resource]
+default_font = ExtResource("1_fuente")
+default_font_size = 12
+Button/colors/font_color = Color(0.25, 0.14, 0.08, 1)
+Button/colors/font_disabled_color = Color(0.45, 0.4, 0.35, 1)
+Button/colors/font_focus_color = Color(0.25, 0.14, 0.08, 1)
+Button/colors/font_hover_color = Color(0.4, 0.2, 0.06, 1)
+Button/colors/font_hover_pressed_color = Color(0.25, 0.14, 0.08, 1)
+Button/colors/font_pressed_color = Color(0.25, 0.14, 0.08, 1)
+Button/styles/disabled = SubResource("boton_normal")
+Button/styles/focus = SubResource("vacio")
+Button/styles/hover = SubResource("boton_hover")
+Button/styles/normal = SubResource("boton_normal")
+Button/styles/pressed = SubResource("boton_presionado")
+CheckButton/colors/font_color = Color(0.25, 0.14, 0.08, 1)
+CheckButton/colors/font_hover_color = Color(0.4, 0.2, 0.06, 1)
+CheckButton/colors/font_pressed_color = Color(0.25, 0.14, 0.08, 1)
+CheckButton/colors/font_focus_color = Color(0.25, 0.14, 0.08, 1)
+CheckButton/colors/font_hover_pressed_color = Color(0.25, 0.14, 0.08, 1)
+CheckButton/icons/checked = ExtResource("8_check_on")
+CheckButton/icons/unchecked = ExtResource("9_check_off")
+CheckButton/styles/focus = SubResource("vacio")
+CheckButton/styles/hover = SubResource("vacio")
+CheckButton/styles/hover_pressed = SubResource("vacio")
+CheckButton/styles/normal = SubResource("vacio")
+CheckButton/styles/pressed = SubResource("vacio")
+HSlider/icons/grabber = ExtResource("6_grabber")
+HSlider/icons/grabber_highlight = ExtResource("6_grabber")
+HSlider/styles/grabber_area = SubResource("slider_relleno")
+HSlider/styles/grabber_area_highlight = SubResource("slider_relleno")
+HSlider/styles/slider = SubResource("slider_riel")
+HSlider/styles/focus = SubResource("vacio")
+Label/colors/font_color = Color(1, 0.95, 0.85, 1)
+Label/colors/font_outline_color = Color(0.12, 0.07, 0.05, 1)
+Label/constants/outline_size = 3
+LabelOscuro/base_type = &"Label"
+LabelOscuro/colors/font_color = Color(0.25, 0.14, 0.08, 1)
+LabelOscuro/constants/outline_size = 0
+LabelTitulo/base_type = &"Label"
+LabelTitulo/colors/font_color = Color(1, 0.85, 0.45, 1)
+LabelTitulo/constants/outline_size = 4
+LabelTitulo/font_sizes/font_size = 17
+LabelTitulo/fonts/font = ExtResource("7_titulo")
+PanelContainer/styles/panel = SubResource("panel")

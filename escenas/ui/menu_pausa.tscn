@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://codigo/ui/menu_pausa.gd" id="1_script"]
+[ext_resource type="Theme" path="res://escenas/ui/tema_deeper.tres" id="2_tema"]
+[ext_resource type="Script" path="res://codigo/ui/escalador_pixel.gd" id="3_escalador"]
+[ext_resource type="PackedScene" path="res://escenas/ui/opciones.tscn" id="4_opciones"]
+[ext_resource type="PackedScene" path="res://escenas/ui/instrucciones.tscn" id="5_instrucciones"]
+
+[node name="MenuPausa" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+script = ExtResource("1_script")
+
+[node name="Oscurecer" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.02, 0.05, 0.6)
+
+[node name="EscaladorPixel" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+theme = ExtResource("2_tema")
+script = ExtResource("3_escalador")
+
+[node name="Centro" type="CenterContainer" parent="EscaladorPixel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="PanelPausa" type="PanelContainer" parent="EscaladorPixel/Centro"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(150, 0)
+layout_mode = 2
+
+[node name="Botones" type="VBoxContainer" parent="EscaladorPixel/Centro/PanelPausa"]
+layout_mode = 2
+theme_override_constants/separation = 3
+
+[node name="Titulo" type="Label" parent="EscaladorPixel/Centro/PanelPausa/Botones"]
+layout_mode = 2
+theme_type_variation = &"LabelOscuro"
+text = "Pausa"
+horizontal_alignment = 1
+
+[node name="Continuar" type="Button" parent="EscaladorPixel/Centro/PanelPausa/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Continuar"
+
+[node name="Opciones_Boton" type="Button" parent="EscaladorPixel/Centro/PanelPausa/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Opciones"
+
+[node name="Instrucciones_Boton" type="Button" parent="EscaladorPixel/Centro/PanelPausa/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Instrucciones"
+
+[node name="Menu" type="Button" parent="EscaladorPixel/Centro/PanelPausa/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Menú principal"
+
+[node name="Salir" type="Button" parent="EscaladorPixel/Centro/PanelPausa/Botones"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Salir del juego"
+
+[node name="Opciones" parent="EscaladorPixel/Centro" instance=ExtResource("4_opciones")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="Instrucciones" parent="EscaladorPixel/Centro" instance=ExtResource("5_instrucciones")]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2

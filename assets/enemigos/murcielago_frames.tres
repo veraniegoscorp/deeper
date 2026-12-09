@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://assets/enemigos/murcielago.png" id="1_hoja"]
+
+[sub_resource type="AtlasTexture" id="cuadro_0"]
+atlas = ExtResource("1_hoja")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="cuadro_1"]
+atlas = ExtResource("1_hoja")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="cuadro_2"]
+atlas = ExtResource("1_hoja")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="cuadro_3"]
+atlas = ExtResource("1_hoja")
+region = Rect2(48, 0, 16, 16)
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("cuadro_0")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_1")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_2")
+}, {
+"duration": 1.0,
+"texture": SubResource("cuadro_3")
+}],
+"loop": true,
+"name": &"volar",
+"speed": 12.0
+}]

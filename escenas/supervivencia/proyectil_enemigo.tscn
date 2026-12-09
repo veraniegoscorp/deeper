@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://codigo/supervivencia/proyectil_enemigo.gd" id="1_script"]
+[ext_resource type="Texture2D" path="res://assets/efectos/proyectil.png" id="2_textura"]
+
+[sub_resource type="CircleShape2D" id="forma"]
+radius = 3.0
+
+[node name="ProyectilEnemigo" type="Area2D"]
+z_index = 4
+collision_layer = 0
+collision_mask = 3
+script = ExtResource("1_script")
+
+[node name="Sprite" type="Sprite2D" parent="."]
+texture = ExtResource("2_textura")
+hframes = 2
+
+[node name="Forma" type="CollisionShape2D" parent="."]
+shape = SubResource("forma")

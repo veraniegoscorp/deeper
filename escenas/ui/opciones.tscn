@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Theme" path="res://escenas/ui/tema_deeper.tres" id="1_tema"]
+[ext_resource type="Script" path="res://codigo/ui/opciones.gd" id="2_script"]
+
+[node name="Opciones" type="PanelContainer"]
+process_mode = 3
+custom_minimum_size = Vector2(260, 0)
+theme = ExtResource("1_tema")
+script = ExtResource("2_script")
+
+[node name="Contenido" type="VBoxContainer" parent="."]
+layout_mode = 2
+theme_override_constants/separation = 5
+
+[node name="Titulo" type="Label" parent="Contenido"]
+layout_mode = 2
+theme_type_variation = &"LabelOscuro"
+text = "Opciones"
+horizontal_alignment = 1
+
+[node name="FilaMusica" type="HBoxContainer" parent="Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Nombre" type="Label" parent="Contenido/FilaMusica"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_type_variation = &"LabelOscuro"
+text = "Música"
+
+[node name="SliderMusica" type="HSlider" parent="Contenido/FilaMusica"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.7
+
+[node name="ValorMusica" type="Label" parent="Contenido/FilaMusica"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_type_variation = &"LabelOscuro"
+text = "70%"
+horizontal_alignment = 2
+
+[node name="FilaSFX" type="HBoxContainer" parent="Contenido"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="Nombre" type="Label" parent="Contenido/FilaSFX"]
+custom_minimum_size = Vector2(52, 0)
+layout_mode = 2
+theme_type_variation = &"LabelOscuro"
+text = "Efectos"
+
+[node name="SliderSFX" type="HSlider" parent="Contenido/FilaSFX"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(100, 12)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 0.8
+
+[node name="ValorSFX" type="Label" parent="Contenido/FilaSFX"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(30, 0)
+layout_mode = 2
+theme_type_variation = &"LabelOscuro"
+text = "80%"
+horizontal_alignment = 2
+
+[node name="PantallaCompleta" type="CheckButton" parent="Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Pantalla completa (F11)"
+
+[node name="Volver" type="Button" parent="Contenido"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Volver"

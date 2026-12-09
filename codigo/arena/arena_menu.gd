@@ -122,6 +122,7 @@ func _build_ui() -> void:
 	_main_box.add_child(_button("Unirse con código", _show_join))
 	_main_box.add_child(_button("Practicar solo", ArenaNetwork.start_practice))
 	_main_box.add_child(_button("Pantalla completa (F11)", ArenaNetwork.toggle_fullscreen))
+	_main_box.add_child(_button("Menú principal", _on_main_menu_pressed))
 	_main_box.add_child(_button("Salir", ArenaNetwork.quit_game))
 
 	# --- anfitrión
@@ -334,6 +335,11 @@ func _on_connection_succeeded() -> void:
 func _on_connection_failed(reason: String) -> void:
 	_connect_button.disabled = false
 	_join_status.text = reason
+
+## Vuelve al menú principal del juego (modo Supervivencia).
+func _on_main_menu_pressed() -> void:
+	ArenaNetwork.close_session()
+	GameManager.ir_al_menu()
 
 func _on_cancel_pressed() -> void:
 	ArenaNetwork.close_session()

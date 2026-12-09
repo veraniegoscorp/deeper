@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://codigo/supervivencia/supervivencia.gd" id="1_script"]
+[ext_resource type="PackedScene" path="res://personajes/little_knight/jugador_supervivencia.tscn" id="2_jugador"]
+[ext_resource type="Script" path="res://codigo/supervivencia/gestor_oleadas.gd" id="3_gestor"]
+[ext_resource type="PackedScene" path="res://escenas/ui/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" uid="uid://c1gfd7mnlgixx" path="res://escenas/inventario/userinterface.tscn" id="5_interfaz"]
+[ext_resource type="PackedScene" path="res://escenas/ui/menu_pausa.tscn" id="6_pausa"]
+
+[sub_resource type="RectangleShape2D" id="muro_horizontal"]
+size = Vector2(640, 16)
+
+[sub_resource type="RectangleShape2D" id="muro_vertical"]
+size = Vector2(16, 416)
+
+[node name="Supervivencia" type="Node2D"]
+texture_filter = 1
+script = ExtResource("1_script")
+
+[node name="Fondo" type="ColorRect" parent="."]
+offset_left = -400.0
+offset_top = -400.0
+offset_right = 1040.0
+offset_bottom = 816.0
+mouse_filter = 2
+color = Color(0.09, 0.13, 0.09, 1)
+
+[node name="Suelo" type="TileMapLayer" parent="."]
+
+[node name="Decoracion" type="Node2D" parent="."]
+
+[node name="Mundo" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Obstaculos" type="Node2D" parent="Mundo"]
+y_sort_enabled = true
+
+[node name="Objetos" type="Node2D" parent="Mundo"]
+y_sort_enabled = true
+
+[node name="Enemigos" type="Node2D" parent="Mundo"]
+y_sort_enabled = true
+
+[node name="Jugador" parent="Mundo" instance=ExtResource("2_jugador")]
+position = Vector2(320, 208)
+
+[node name="Proyectiles" type="Node2D" parent="." groups=["contenedor_proyectiles"]]
+z_index = 4
+
+[node name="Efectos" type="Node2D" parent="." groups=["contenedor_efectos"]]
+z_index = 30
+
+[node name="Muros" type="StaticBody2D" parent="." groups=["mundo"]]
+collision_mask = 0
+
+[node name="Arriba" type="CollisionShape2D" parent="Muros"]
+position = Vector2(320, 8)
+shape = SubResource("muro_horizontal")
+
+[node name="Abajo" type="CollisionShape2D" parent="Muros"]
+position = Vector2(320, 408)
+shape = SubResource("muro_horizontal")
+
+[node name="Izquierda" type="CollisionShape2D" parent="Muros"]
+position = Vector2(8, 208)
+shape = SubResource("muro_vertical")
+
+[node name="Derecha" type="CollisionShape2D" parent="Muros"]
+position = Vector2(632, 208)
+shape = SubResource("muro_vertical")
+
+[node name="GestorOleadas" type="Node" parent="." node_paths=PackedStringArray("contenedor_enemigos", "contenedor_objetos")]
+script = ExtResource("3_gestor")
+contenedor_enemigos = NodePath("../Mundo/Enemigos")
+contenedor_objetos = NodePath("../Mundo/Objetos")
+area_juego = Rect2(28, 28, 584, 360)
+
+[node name="TimerSpawn" type="Timer" parent="GestorOleadas"]
+
+[node name="TimerDescanso" type="Timer" parent="GestorOleadas"]
+one_shot = true
+
+[node name="Reloj" type="Timer" parent="."]
+
+[node name="TimerInicio" type="Timer" parent="."]
+wait_time = 2.0
+one_shot = true
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="userinterface" parent="." instance=ExtResource("5_interfaz")]
+
+[node name="MenuPausa" parent="." instance=ExtResource("6_pausa")]

@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><title>GDD DEEPER v1.0</title>
+<style>
+@page { size: A4; margin: 14mm 15mm; }
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 9.6pt; line-height: 1.38; color: #222; margin: 0; }
+h1 { font-size: 22pt; margin: 0; color: #6b2d3a; letter-spacing: 1px; }
+.sub { color: #555; margin: 2px 0 10px; font-size: 10pt; }
+h2 { font-size: 12.5pt; color: #6b2d3a; border-bottom: 2px solid #e2b04a; padding-bottom: 2px; margin: 12px 0 5px; break-after: avoid; }
+h3 { font-size: 10.5pt; margin: 8px 0 3px; color: #333; break-after: avoid; }
+p { margin: 3px 0 5px; }
+ul { margin: 2px 0 5px; padding-left: 18px; } li { margin: 1px 0; }
+table { border-collapse: collapse; width: 100%; margin: 4px 0 6px; font-size: 8.8pt; break-inside: avoid; }
+th, td { border: 1px solid #c9b8b0; padding: 3px 5px; text-align: left; vertical-align: top; }
+th { background: #f3e3d6; }
+.ficha td:first-child { width: 26%; font-weight: 600; background: #faf3ee; }
+.figs { display: flex; gap: 8px; margin: 6px 0; break-inside: avoid; }
+.figs figure { flex: 1; margin: 0; } .figs img { width: 100%; border: 1px solid #999; }
+figcaption { font-size: 8pt; color: #555; text-align: center; }
+.nota { font-size: 8.5pt; color: #555; }
+code { font-family: Consolas, monospace; font-size: 8.6pt; background: #f4f0ec; padding: 0 2px; }
+.equipo td { height: 14px; }
+</style></head><body>
+<h1>DEEPER</h1>
+<div class="sub">Documento de Diseño de Juego (GDD) · versión 1.0 · 9 de diciembre de 2026 · Godot 4.7.2 · Autor: Vicente Valenzuela</div>
+
+<table class="ficha">
+<tr><td>Género</td><td>Acción top-down, supervivencia por oleadas («arena shooter» con espada y arco)</td></tr>
+<tr><td>Plataforma / control</td><td>PC Windows · teclado y ratón</td></tr>
+<tr><td>Público</td><td>Jugadores casuales de 10+ años; partidas cortas (5–8 min)</td></tr>
+<tr><td>Estilo visual</td><td>Pixel art 16×16 con escalado entero (sin filtrado), paleta cálida de fantasía</td></tr>
+<tr><td>Equipo</td><td>Vicente Valenzuela</td></tr>
+</table>
+
+<h2>1. Concepto</h2>
+<p><b>Little Knight</b> queda atrapado en un claro del bosque rodeado de tocones mientras despierta una invasión de slimes. Debe resistir <b>5 oleadas</b> cada vez más duras y derrotar al <b>Rey Slime</b>. El atractivo está en el combate de apuntado libre con el ratón, en alternar entre espada (cuerpo a cuerpo, más daño) y arco (distancia, más seguro), y en buscar récord encadenando combos.</p>
+
+<div class="figs">
+<figure><img src="docs/capturas/01_menu.png"><figcaption>Menú principal</figcaption></figure>
+<figure><img src="docs/capturas/gdd_juego.png"><figcaption>Oleada 3: HUD, combo x3, botín</figcaption></figure>
+</div>
+
+<h2>2. Bucle de juego</h2>
+<p><b>Menú principal</b> → <b>Partida</b> (oleadas 1–5) → <b>Victoria</b> (al derrotar al jefe) o <b>Game Over</b> (vida = 0) → <b>Reintentar</b> o <b>Menú</b>. Desde el menú se accede a Instrucciones, Opciones, modo Arena 1v1 y Salir. Durante la partida, <b>Esc</b> pausa el juego (<code>get_tree().paused</code>) con Continuar, Opciones, Instrucciones, Menú principal y Salir.</p>
+<ul>
+<li><b>Condición de victoria:</b> superar las 5 oleadas; la quinta termina al matar al Rey Slime.</li>
+<li><b>Condición de derrota:</b> la vida del caballero llega a 0.</li>
+<li><b>Entre oleadas:</b> 4 s de descanso, bonus de 50 × número de oleada, +25 de vida y, en algunas, un arma de recompensa.</li>
+</ul>
+
+<h2>3. Controles</h2>
+<table>
+<tr><th>Acción</th><th>Entrada</th><th>Acción</th><th>Entrada</th></tr>
+<tr><td>Moverse</td><td>W A S D</td><td>Cambiar arma / objeto</td><td>1 – 5</td></tr>
+<tr><td>Apuntar</td><td>Ratón</td><td>Usar poción</td><td>Clic derecho</td></tr>
+<tr><td>Atacar</td><td>Clic izquierdo</td><td>Inventario</td><td>E</td></tr>
+<tr><td>Pausa</td><td>Esc / P</td><td>Pantalla completa</td><td>F11</td></tr>
+</table>
+
+<h2>4. Mecánicas</h2>
+<h3>4.1 Jugador</h3>
+<p>100 de vida, velocidad 110 px/s. Al recibir daño tiene <b>0,8 s de invulnerabilidad</b> (parpadeo), sufre <b>retroceso</b> y la cámara tiembla. Las armas se definen por datos (JSON):</p>
+<table>
+<tr><th>Arma</th><th>Tipo</th><th>Daño</th><th>Cómo se obtiene</th></tr>
+<tr><td>Espada de madera</td><td>Cuerpo a cuerpo (barrido)</td><td>12</td><td>Inicial</td></tr>
+<tr><td>Arco inicial</td><td>Distancia (flecha)</td><td>8</td><td>Inicial</td></tr>
+<tr><td>Espada de hierro</td><td>Cuerpo a cuerpo</td><td>16</td><td>Recompensa oleada 2</td></tr>
+<tr><td>Arco largo</td><td>Distancia</td><td>12</td><td>Recompensa oleada 3</td></tr>
+</table>
+<h3>4.2 Elementos extra</h3>
+<ul>
+<li><b>Power-ups</b> (botín aleatorio, 6 %): Botas veloces (+velocidad), Pluma de furia (+velocidad de ataque), Estrella de fuerza (+daño), Cristal de vida (+vida máxima).</li>
+<li><b>Curación:</b> corazones (+20, 14 %) y pociones (clic derecho).</li>
+<li><b>Armas alternativas:</b> espada/arco, con cambio inmediato desde la hotbar.</li>
+<li><b>Combo:</b> matar en menos de 2,5 s entre muertes encadena el combo; ×2 desde 4 muertes y ×3 desde 8.</li>
+</ul>
+
+<h2>5. Enemigos</h2>
+<p>Todos heredan de <code>EnemigoBase</code> (<code>CharacterBody2D</code>, escena reutilizable) con una máquina de estados explícita (<code>enum Estado</code> + <code>match</code>): APARECER → PATRULLA → PERSECUCIÓN → ATAQUE → RECUPERACIÓN (+ CARGA, DISPARO_RADIAL, INVOCACIÓN en el jefe) → MUERTO. Reciben daño con destello blanco y retroceso, y hacen daño por contacto.</p>
+<table>
+<tr><th>Enemigo</th><th>Vida</th><th>Puntos</th><th>Detección</th><th>Comportamiento</th></tr>
+<tr><td>Slime</td><td>20</td><td>10</td><td>Area2D</td><td>Patrulla entre dos puntos; al detectar persigue y hace un salto con aviso.</td></tr>
+<tr><td>Murciélago</td><td>12</td><td>15</td><td>Distancia</td><td>Vuela en zigzag ignorando obstáculos; embiste en línea recta y se retira.</td></tr>
+<tr><td>Hechicero</td><td>26</td><td>25</td><td>RayCast2D (línea de visión)</td><td>Mantiene distancia, huye si te acercas y lanza orbes mágicos.</td></tr>
+<tr><td>Rey Slime (jefe)</td><td>350</td><td>500</td><td>Siempre</td><td>Ciclo: carga, anillo de orbes, carga, invocación de slimes. Al 50 % entra en <b>furia</b>: más rápido y anillos dobles; al chocar contra un muro hace un pisotón.</td></tr>
+</table>
+
+<h2>6. Oleadas y dificultad</h2>
+<p>Las oleadas se definen en <code>data/oleadas.json</code>. Los enemigos aparecen por <b>Timer</b> en puntos aleatorios lejos del jugador, con un marcador de aviso de 0,7 s. Por cada oleada los enemigos ganan <b>+12 % de vida y +7 % de velocidad</b>, y el intervalo de aparición se reduce un 4 % tras cada spawn (mínimo 0,45 s).</p>
+<table>
+<tr><th>#</th><th>Nombre</th><th>Composición</th><th>Máx. vivos</th><th>Recompensa</th></tr>
+<tr><td>1</td><td>Los slimes despiertan</td><td>6 slimes</td><td>4</td><td>—</td></tr>
+<tr><td>2</td><td>Alas en la noche</td><td>7 slimes, 5 murciélagos</td><td>6</td><td>Espada de hierro</td></tr>
+<tr><td>3</td><td>Magia oscura</td><td>6 slimes, 5 murciélagos, 3 hechiceros</td><td>7</td><td>Arco largo</td></tr>
+<tr><td>4</td><td>La horda</td><td>9 slimes, 8 murciélagos, 5 hechiceros</td><td>9</td><td>Poción</td></tr>
+<tr><td>5</td><td>¡El Rey Slime!</td><td>Jefe + esbirros continuos (4/4/2)</td><td>4</td><td>Victoria</td></tr>
+</table>
+
+<div class="figs">
+<figure><img src="docs/capturas/06_jefe.png"><figcaption>Oleada 5: Rey Slime y su barra de vida</figcaption></figure>
+<figure><img src="docs/capturas/07_pausa.png"><figcaption>Menú de pausa (get_tree().paused)</figcaption></figure>
+</div>
+
+<h2>7. Puntaje y progreso</h2>
+<p>El puntaje vive en el autoload <code>GameManager</code> y cambia solo a través de la señal <code>score_changed</code>. Fuentes: enemigos (10/15/25/500), monedas que sueltan al morir (+5), bonus de oleada (50 × n) y multiplicador de combo. El <b>récord</b> se muestra en el menú, el HUD y las pantallas finales, y se guarda en <code>user://records.cfg</code> con <code>ConfigFile</code>.</p>
+
+<h2>8. Interfaz (HUD y menús)</h2>
+<ul>
+<li><b>HUD</b> (CanvasLayer propio, actualizado solo por señales): barra de vida (TextureProgressBar), puntaje con animación «pop» (Tween), récord, combo, oleada actual/total, enemigos restantes, tiempo y barra del jefe. También muestra anuncios animados de oleada y el panel de ayuda inicial.</li>
+<li><b>Opciones:</b> sliders de Música y Efectos (<code>AudioServer.set_bus_volume_db</code>) y pantalla completa, guardados en <code>user://opciones.cfg</code>.</li>
+<li>Escalado de interfaz en múltiplos enteros para mantener el pixel art nítido a cualquier resolución.</li>
+</ul>
+
+<h2>9. Audio</h2>
+<p>El autoload <code>AudioManager</code> reproduce la música en bucle (no se reinicia al recargar escena) con <b>fundido cruzado por Tween</b> entre tres temas: menú, juego y jefe. Los buses <b>Music</b> y <b>SFX</b> salen a Master. Hay 16 efectos (espada, arco, daño recibido, golpe y muerte de enemigo, moneda, oleada, rugido del jefe, mejora, curación, combo, victoria, derrota, clic…). El disparo del hechicero usa un <code>AudioStreamPlayer2D</code> posicional. Todo el audio es original, generado por el equipo.</p>
+
+<h2>10. Game feel / efectos visuales</h2>
+<ul>
+<li>Animaciones con <code>AnimatedSprite2D</code> en el jugador y en los 4 enemigos.</li>
+<li>Destello blanco por shader al recibir daño y parpadeo de invulnerabilidad del jugador.</li>
+<li>Partículas (<code>CPUParticles2D</code>) al morir los enemigos y al recoger mejoras.</li>
+<li>Temblor de cámara al recibir daño y con los pisotones del jefe.</li>
+<li>Textos flotantes de daño y puntos; aparición con Tween de escala; marcador de spawn.</li>
+<li>Fundido a negro entre escenas.</li>
+</ul>
+
+<h2>11. Arquitectura técnica</h2>
+<p>Autoloads: <code>GameManager</code> (puntaje, récord, combo, cambio de escenas), <code>AudioManager</code> (música, SFX, volumen), <code>Jsondata</code> (datos de ítems), <code>PlayerInventory</code> (modelo de inventario y hotbar) y <code>ArenaNetwork</code> (red del modo Arena). Los sistemas se comunican por <b>señales</b> y <b>grupos</b> (<code>jugador</code>, <code>enemigos</code>, <code>mundo</code>…), sin rutas de tipo <code>get_parent().get_parent()</code>. El contenido (ítems, oleadas, botín) se define en JSON dentro de <code>data/</code>.</p>
+
+<h2>12. Modo extra: Arena 1v1</h2>
+<p>Modo multijugador en red (ENet, LAN o internet con un código de partida) estilo Bomberman. Hay rocas rompibles con botín, armas que aparecen solas, enemigos que dan mejoras y un <b>dash</b>. Gana quien se lleve más rondas.</p>
+
+<h2>13. Alcance y posibles mejoras</h2>
+<p class="nota">Implementado en v1.0: todo lo anterior. Fuera de alcance o futuro: modo historia con minería y NPCs (el prototipo ya está en el proyecto), más biomas y jefes, arte definitivo para los enemigos del modo Arena y tabla de récords con nombres.</p>
+</body></html>

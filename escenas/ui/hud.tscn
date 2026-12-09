@@ -1,0 +1,194 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://codigo/ui/hud.gd" id="1_script"]
+[ext_resource type="Theme" path="res://escenas/ui/tema_deeper.tres" id="2_tema"]
+[ext_resource type="Script" path="res://codigo/ui/escalador_pixel.gd" id="3_escalador"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets(all_of_it)/Mini icons/Icon_03.png" id="4_corazon"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets(all_of_it)/Sliders & Bars/Slider02_Box.png" id="5_caja_vida"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets(all_of_it)/Sliders & Bars/Slider01_Bar02.png" id="6_barra_roja"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets(all_of_it)/Sliders & Bars/Slider03_Box.png" id="7_caja_jefe"]
+[ext_resource type="Texture2D" path="res://assets/ui_assets(all_of_it)/Sliders & Bars/Slider01_Bar03.png" id="8_barra_naranja"]
+
+[node name="HUD" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_script")
+
+[node name="EscaladorPixel" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+theme = ExtResource("2_tema")
+script = ExtResource("3_escalador")
+
+[node name="CajaVida" type="VBoxContainer" parent="EscaladorPixel"]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 4.0
+offset_top = 4.0
+offset_right = 124.0
+offset_bottom = 36.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="FilaVida" type="HBoxContainer" parent="EscaladorPixel/CajaVida"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+
+[node name="Corazon" type="TextureRect" parent="EscaladorPixel/CajaVida/FilaVida"]
+custom_minimum_size = Vector2(16, 16)
+layout_mode = 2
+mouse_filter = 2
+texture = ExtResource("4_corazon")
+
+[node name="BarraVida" type="TextureProgressBar" parent="EscaladorPixel/CajaVida/FilaVida"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 16)
+layout_mode = 2
+mouse_filter = 2
+value = 100.0
+nine_patch_stretch = true
+stretch_margin_left = 5
+stretch_margin_right = 5
+texture_under = ExtResource("5_caja_vida")
+texture_progress = ExtResource("6_barra_roja")
+
+[node name="TextoVida" type="Label" parent="EscaladorPixel/CajaVida"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "100/100"
+
+[node name="CajaPuntaje" type="VBoxContainer" parent="EscaladorPixel"]
+layout_mode = 0
+offset_left = 4.0
+offset_top = 34.0
+offset_right = 124.0
+offset_bottom = 80.0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Puntaje" type="Label" parent="EscaladorPixel/CajaPuntaje"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Puntaje: 0"
+
+[node name="Record" type="Label" parent="EscaladorPixel/CajaPuntaje"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.85, 0.45, 1)
+text = "Récord: 0"
+
+[node name="Combo" type="Label" parent="EscaladorPixel/CajaPuntaje"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Combo 2  x1"
+
+[node name="CajaInfo" type="VBoxContainer" parent="EscaladorPixel"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -114.0
+offset_top = 4.0
+offset_right = -4.0
+offset_bottom = 48.0
+grow_horizontal = 0
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="Oleada" type="Label" parent="EscaladorPixel/CajaInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.9, 1, 1)
+text = "Oleada 0/5"
+horizontal_alignment = 2
+
+[node name="Enemigos" type="Label" parent="EscaladorPixel/CajaInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Enemigos: 0"
+horizontal_alignment = 2
+
+[node name="Tiempo" type="Label" parent="EscaladorPixel/CajaInfo"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Tiempo 00:00"
+horizontal_alignment = 2
+
+[node name="CajaJefe" type="VBoxContainer" parent="EscaladorPixel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -80.0
+offset_top = 4.0
+offset_right = 80.0
+offset_bottom = 34.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 0
+
+[node name="NombreJefe" type="Label" parent="EscaladorPixel/CajaJefe"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.7, 0.85, 1)
+text = "Rey Slime"
+horizontal_alignment = 1
+
+[node name="BarraJefe" type="TextureProgressBar" parent="EscaladorPixel/CajaJefe"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(160, 16)
+layout_mode = 2
+mouse_filter = 2
+value = 100.0
+nine_patch_stretch = true
+stretch_margin_left = 6
+stretch_margin_right = 6
+texture_under = ExtResource("7_caja_jefe")
+texture_progress = ExtResource("8_barra_naranja")
+
+[node name="CentroAnuncio" type="VBoxContainer" parent="EscaladorPixel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+alignment = 1
+
+[node name="Anuncio" type="Label" parent="EscaladorPixel/CentroAnuncio"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_type_variation = &"LabelTitulo"
+text = "Oleada 1"
+horizontal_alignment = 1
+
+[node name="Subtitulo" type="Label" parent="EscaladorPixel/CentroAnuncio"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Subtítulo"
+horizontal_alignment = 1
+
+[node name="Ayuda" type="PanelContainer" parent="EscaladorPixel"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -110.0
+offset_top = 4.0
+offset_right = 110.0
+offset_bottom = 60.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="Texto" type="Label" parent="EscaladorPixel/Ayuda"]
+layout_mode = 2
+theme_type_variation = &"LabelOscuro"
+text = "WASD moverse - Ratón apuntar
+Clic izq. atacar - 1-5 cambiar arma
+Clic der. poción - Esc pausa"
+horizontal_alignment = 1
